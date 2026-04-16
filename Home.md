@@ -11,9 +11,12 @@ JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리�
 ## 빠른 링크
 - [Development Guide](Development-Guide)
 - [Architecture Overview](Architecture-Overview)
+- [PRD Compliance](PRD-Compliance)
 - [Deploy Runbook](Deploy-Runbook)
 - [Data Operations](Data-Operations)
 - [Auth and Identity](Auth-and-Identity)
+- [Community Routes](Community-Routes)
+- [Notification SSE Architecture](Notification-SSE-Architecture)
 - [Troubleshooting](Troubleshooting)
 
 ## 문서 기준
@@ -32,9 +35,23 @@ JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리�
 - `code-flow-diagrams.md`
 - `operations-refactor-roadmap.md`
 
+## 운영 요약
+- 기본 브랜치: `main`
+- 실제 운영 배포: Cloudflare Pages + Cloudflare Worker
+- 인증: 네이버, 카카오
+- 데이터 저장: Supabase
+- 문서-only 변경은 `[skip ci]` 운영을 사용
+
+## 위키 사용 방식
+- 운영 절차가 궁금하면 [Deploy Runbook](Deploy-Runbook)과 [Data Operations](Data-Operations)을 먼저 봅니다.
+- 제품 구현 현황은 [PRD Compliance](PRD-Compliance)에서 확인합니다.
+- 계정/로그인/탈퇴 규칙은 [Auth and Identity](Auth-and-Identity)를 기준으로 봅니다.
+- 실시간 알림 흐름은 [Notification SSE Architecture](Notification-SSE-Architecture)에서 확인합니다.
+
 ## 추천 읽기 순서
 1. [Development Guide](Development-Guide)
 2. [Architecture Overview](Architecture-Overview)
-3. [Deploy Runbook](Deploy-Runbook)
-4. [Data Operations](Data-Operations)
-5. [Troubleshooting](Troubleshooting)
+3. [PRD Compliance](PRD-Compliance)
+4. [Deploy Runbook](Deploy-Runbook)
+5. [Data Operations](Data-Operations)
+6. [Troubleshooting](Troubleshooting)
