@@ -1,143 +1,146 @@
 # Refactor Roadmap
 
-이 문서는 기능 안정화 이후, 팀 단위로 계속 다듬어야 할 구조 정리 방향을 기록합니다. 즉시 머지 필수 목록이 아니라, 유지보수성과 운영 체계성을 높이기 위한 후속 리팩터링 가이드입니다.
+JamIssue 리팩토링은 대규모 구조 정리 단계를 대부분 마쳤고, 현재는 기능 개발을 방해하던 혼합 책임과 결합도를 줄인 상태에서 유지 단계로 들어갔습니다. 이 페이지는 앞으로의 방향을 기록하는 운영용 로드맵입니다.
 
-## 목적
+## 현재 평가
 
-- 프론트 상태 관리 규칙을 팀 차원에서 정리
-- 백엔드 도메인 경계를 더 분명히 하여 책임을 고립
-- 운영 배포 후 실제 동작을 자동으로 확인하는 체계를 유지
-- mixed responsibility를 줄이고, 과분할은 다시 정리
+- 현재 기준 릴리즈: `1.2.4`
+- 현재 상태: 구조 리팩토링 대공사 완료, 유지보수 단계 진입
+- 설계 평가: SOLID 원칙을 실무적으로 우수한 수준에서 준수
+- 원칙: 앞으로는 무조건 더 쪼개기보다 결합도, 계약 경계, 운영성 기준으로 판단
 
-## 우선순위
-
-1. 운영 스모크 테스트 자동화
-2. 프론트 상위 state와 navigation 결합도 축소
-3. 백엔드 repository/helper 경계 명확화
-4. 모델/DTO/ORM 경계 재정리
-
-## 단계별 로드맵
+## 로드맵 개요
 
 ```mermaid
 flowchart TD
-    A["운영 안정성"] --> A1["smoke / protected-smoke"]
-    A1 --> A2["배포 후 실제 동작 확인"]
+    A["운영 안정화"] --> A1["배포/스모크/권한 체계 유지"]
+    A1 --> A2["문서 및 운영 절차 최신화"]
 
-    B["프론트 구조 정리"] --> B1["bootstrap / route / navigation / actions"]
-    B1 --> B2["loader / store binding 분리"]
+    B["프론트 구조 유지"] --> B1["상위 orchestration 결합도 점검"]
+    B1 --> B2["필요 시 책임 재조정"]
     B2 --> B3["과분할 여부 재평가"]
 
-    C["백엔드 구조 정리"] --> C1["repository facade 축소"]
-    C1 --> C2["storage / config / support helper 분리"]
-    C2 --> C3["model / DTO / serializer 경계 정리"]
+    C["백엔드 구조 유지"] --> C1["repository/service/model 계약 점검"]
+    C1 --> C2["운영 데이터 경로 안정성 유지"]
+    C2 --> C3["권한/감사 경계 강화"]
+
+    D["다음 기능 준비"] --> D1["운영 콘솔 방향 확정"]
+    D1 --> D2["기능 개발 우선순위 확정"]
 ```
 
-## 1. 운영 스모크 테스트 자동화
+## 1. 완료된 핵심 정리
 
 상태: DONE  
+우선순위: 최고  
+성격: 구조 리팩토링 마감
+
+### 완료 범위
+
+- 상위 프론트 orchestration 훅과 화면 조합 책임 분리
+- `repository_normalized`, `storage`, `config`, `repository_support` 등 백엔드 핵심 혼합 책임 정리
+- API 모델 계약과 ORM 선언의 도메인별 분리
+- 공공 행사 서비스와 운영 스크립트의 책임 분리
+- worker auth, 배포/문서-only 동작, code quality 경고, UTF-8 깨짐 정리
+
+### 결과
+
+- 대규모 구조 부채는 대부분 제거됨
+- 기능 개발을 막는 수준의 혼합 책임 파일은 정리됨
+- 릴리즈 `1.2.4` 기준으로 유지보수 가능성이 크게 개선됨
+
+## 2. 현재 유지 원칙
+
+상태: ACTIVE  
 우선순위: 높음  
-성격: 운영 체계 / 배포 안정성
+성격: 구조 품질 유지
 
-### 목표
-
-- 배포 직후 핵심 사용자 흐름의 실패를 자동으로 감지
-- public smoke와 protected smoke를 분리
-- 운영자가 브라우저를 열기 전에 실패 여부를 알 수 있게 만들기
-
-### 완료
-
-- smoke / protected-smoke 흐름 정리
-- Cloudflare 배포 후 검사 루프 정리
-- 핵심 API 응답 검증 추가
-- protected smoke skip 계약 정리
-
-### 남은 후속
-
-- 브라우저 수준 smoke 시나리오 확장
-- protected smoke 토큰 발급과 로테이션 절차 문서화
-- protected smoke 대상 엔드포인트 주기 점검
-
-## 2. 프론트 상태 및 네비게이션 정리
-
-상태: IN PROGRESS  
-우선순위: 높음  
-성격: 프론트 구조 표준화
-
-### 목표
-
-- 상위 coordinator와 orchestration 훅의 mixed responsibility 감소
-- state, loader, action, navigation 결합도 축소
-- public behavior는 유지하면서 추적 비용을 줄이기
-
-### 진행됨
-
-- `bootstrap`, `route`, `navigation`, `actions`, `tab loaders`, `view models` 분리
-- store binding helper 추가
-- `MapTabStage`, `AppPageStage`, `MyPagePanel`, `FeedTab`, `CourseTab`, `ReviewList` 등 상위 조합 컴포넌트 정리
-- 과분할이 된 일부 façade와 barrel 정리
-
-### 남은 TODO
-
-- 상위 coordinator 직접 wiring 더 줄일 필요가 있는지 점검
-- leaf helper가 façade만 추가하는지 재평가
-- 작은 UI 분할보다 실제 결합도 감소 중심으로 유지보수 방향 고정
-
-## 3. 백엔드 repository/helper 정리
-
-상태: IN PROGRESS  
-우선순위: 높음  
-성격: 백엔드 구조 표준화
-
-### 목표
-
-- `repository_normalized`, `storage`, `config`, `repository_support`의 혼합 책임 제거
-- `main.py -> service -> repository` 흐름을 일관되게 유지
-- façade는 호환성 가치가 있는 경우만 유지
-
-### 진행됨
-
-- review write/query 경계 정리
-- notification/admin/profile/stamp/my-page/course/bootstrap 경계 정리
-- `storage`, `config`, `repository_support` helper 모듈 분리
-- repository thin wrapper 제거와 explicit error contract 도입
-
-### 남은 TODO
-
-- `db_models.py`, `models.py`의 응집도 재평가
-- serializer / DTO / ORM 경계 보강
-- import surface를 더 줄일 필요가 있는지 재점검
-
-## 4. 모델과 계약 정리
-
-상태: TODO  
-우선순위: 중간  
-성격: 장기 구조 안정화
-
-### 목표
-
-- ORM 모델, 응답 모델, 내부 조립용 DTO 경계를 더 분명하게 정리
-- 모델 파일이 “만능 타입 파일”이 되지 않게 막기
-
-### 후보
-
-- `db_models.py`
-- `models.py`
-- serializer helper
-- API response contract 정리
-
-## 실행 원칙
+### 유지 기준
 
 - public behavior는 유지
-- 문자열은 기능상 필요하지 않으면 바꾸지 않음
-- 각 단계는 `lint`, `typecheck`, `build`, `test`, UTF-8 check를 통과해야 함
-- 작은 UI 파일을 무조건 쪼개기보다 실제 결합도 감소가 있는지 먼저 확인
-- 한 번에 전부 하지 않고, coherent slice 단위로 진행
+- 사용자 노출 문구는 기능상 필요가 없으면 변경하지 않음
+- façade 또는 compatibility layer는 실제 호환 가치가 있을 때만 유지
+- 새 helper/module은 실제 결합도 감소가 있을 때만 추가
+- 작은 UI 파일 무조건 분할은 지양
+
+### 검증 기준
+
+- `lint`
+- `typecheck`
+- `build`
+- `test`
+- UTF-8 integrity check
+- `main` 배포 및 smoke 확인
+
+## 3. 남은 후속 과제
+
+상태: OPEN  
+우선순위: 중간  
+성격: 유지 단계의 후속 점검
+
+### 3.1 결합도 점검
+
+- 상위 coordinator와 orchestration 훅이 다시 비대해지는지 점검
+- façade가 실제 값 없이 file hop만 추가하는지 점검
+- 운영 스크립트와 공공데이터 경로가 다시 혼합 책임으로 돌아가는지 점검
+
+### 3.2 계약 경계 점검
+
+- DTO / ORM / serializer / response contract 경계 유지
+- provider, admin, event, notification 같은 운영성 높은 경로의 인터페이스 안정성 유지
+
+### 3.3 운영 문서 동기화
+
+- 위키와 repo 문서가 실제 배포/운영 구조와 계속 일치하는지 점검
+- release note 이후 변경이 문서에 누락되지 않도록 관리
+
+## 4. 운영 콘솔 방향
+
+상태: UNDECIDED  
+우선순위: 높음  
+성격: 다음 기능 설계
+
+### 현재 판단
+
+- 기존 앱 안의 형식적인 admin은 실사용성이 낮음
+- Retool 기반 접근은 실패
+- 운영자가 실제로 장소, 이미지, 공공데이터, 노출 상태를 관리할 수 있는 콘솔이 필요함
+
+### 검토 중인 방향
+
+1. 기존 앱 내부의 숨김 운영 콘솔
+2. 별도 운영 도메인 예: `ops.daejeon.jamissue.com`
+
+### 현재 결론
+
+- 최종 방향은 아직 미정
+- 다만 일반 사용자에게 운영 화면이 보이지 않아야 한다는 원칙은 확정
+- 어떤 방식을 택하더라도 서버 권한 체크가 1차 보안이어야 함
+
+### 선결 조건
+
+- 운영자 권한 모델 확정
+- admin 전용 API 가드 방식 확정
+- 일반 사용자에게는 UI/route/번들이 노출되지 않는 구조 검토
+
+## 5. 다음 단계
+
+상태: READY  
+우선순위: 높음  
+성격: 기능 개발 준비
+
+### 권장 순서
+
+1. 운영 콘솔 방향 확정
+2. 권한 모델 설계
+3. 운영 기능 MVP 정의
+4. 기능 개발 시작
+
+### 참고
+
+- 지금은 비동기 대공사보다 기능 추가가 더 우선순위가 높음
+- 구조 리팩토링은 기능 개발 중 필요한 범위에서만 후속 유지보수로 이어가는 것이 적절함
 
 ## 현재 결론
 
-대규모 구조 부채는 상당 부분 줄었고, 앞으로는 “무조건 더 쪼개기”보다 아래에 집중하는 편이 맞습니다.
-
-- 남은 mixed responsibility 제거
-- 과분할 여부 재평가
-- façade와 helper의 실질 가치 점검
-- 모델/계약 경계 정리
+JamIssue는 리팩토링을 통해 기능 개발을 다시 밀 수 있는 구조로 정리되었습니다.  
+앞으로의 초점은 “더 많이 쪼개는 것”이 아니라, 필요한 기능을 안정적으로 추가하면서 현재 구조 품질을 유지하는 데 있습니다.
