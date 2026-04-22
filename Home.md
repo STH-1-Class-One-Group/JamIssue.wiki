@@ -11,6 +11,7 @@ JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리�
 ## 빠른 링크
 - [Development Guide](Development-Guide)
 - [Architecture Overview](Architecture-Overview)
+- [API Compatibility Policy](API-Compatibility-Policy)
 - [PRD Compliance](PRD-Compliance)
 - [Screen Spec](Screen-Spec)
 - [Deploy Runbook](Deploy-Runbook)

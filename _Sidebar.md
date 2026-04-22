@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Development Guide](Development-Guide)
 - [Architecture Overview](Architecture-Overview)
+- [API Compatibility Policy](API-Compatibility-Policy)
 - [PRD Compliance](PRD-Compliance)
 - [Screen Spec](Screen-Spec)
 - [Deploy Runbook](Deploy-Runbook)
