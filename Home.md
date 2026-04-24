@@ -10,6 +10,7 @@ JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리�
 
 ## 빠른 링크
 - [Development Guide](Development-Guide)
+- [Dodecagon Dev Framework](Dodecagon-Dev-Framework)
 - [Architecture Overview](Architecture-Overview)
 - [API Compatibility Policy](API-Compatibility-Policy)
 - [PRD Compliance](PRD-Compliance)
@@ -54,8 +55,9 @@ JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리�
 
 ## 추천 읽기 순서
 1. [Development Guide](Development-Guide)
-2. [Architecture Overview](Architecture-Overview)
-3. [PRD Compliance](PRD-Compliance)
-4. [Deploy Runbook](Deploy-Runbook)
-5. [Data Operations](Data-Operations)
-6. [Troubleshooting](Troubleshooting)
+2. [Dodecagon Dev Framework](Dodecagon-Dev-Framework)
+3. [Architecture Overview](Architecture-Overview)
+4. [PRD Compliance](PRD-Compliance)
+5. [Deploy Runbook](Deploy-Runbook)
+6. [Data Operations](Data-Operations)
+7. [Troubleshooting](Troubleshooting)
