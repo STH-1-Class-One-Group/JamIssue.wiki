@@ -23,38 +23,44 @@
 사용자 → 설계 → 구현 → 테스트/배포 → 검토 → 사용자
 
 ```mermaid
-flowchart TD
-    A(["1. 비전"])
-    B(["3. 타겟"])
-    C(["4. 사용자"])
-    D(["5. UX"])
-    E(["6. 아키텍처"])
-    F(["7. 기술선택"])
-    G(["10. 테스트"])
-    H(["11. CI/CD"])
-    I(["12. 회고"])
+graph TD
+    vision["1. 비전"]
+    target["3. 타겟"]
+    user["4. 사용자"]
+    ux["5. UX"]
+    architecture["6. 아키텍처"]
+    tech["7. 기술선택"]
+    test["10. 테스트"]
+    cicd["11. CI-CD"]
+    retro["12. 회고"]
 
-    A --> C
-    B --> C
-    C --> D
-    C --> E
-    D --> E
-    E --> F
-    E --> G
-    E --> H
-    G --> H
-    H --> I
-    I --> A
+    vision --> user
+    target --> user
+    user --> ux
+    user --> architecture
+    ux --> architecture
+    architecture --> tech
+    architecture --> test
+    architecture --> cicd
+    test --> cicd
+    cicd --> retro
+    retro --> vision
 ```
 
 ## 확약
 
 ```mermaid
-flowchart TD
-    A(["0. AI정책"])
-    B(["2. 팀역할"])
-    C(["8. 코딩 표준"])
-    D(["9. AI 활용 전략"])
+graph TD
+    root["확약"]
+    ai["0. AI 정책"]
+    team["2. 팀 역할"]
+    standard["8. 코딩 표준"]
+    strategy["9. AI 활용 전략"]
+
+    root --> ai
+    root --> team
+    root --> standard
+    root --> strategy
 ```
 
 ---
@@ -291,17 +297,17 @@ flowchart TD
 ## 5-4. 핵심 사용자 흐름
 
 ```mermaid
-flowchart TD
-    A["앱 진입"] --> B["지도 탭"]
-    B --> C["마커 선택"]
-    C --> D["장소 상세 드로워"]
-    D --> E["스탬프 적립"]
-    D --> F["후기 목록 확인"]
-    F --> G["후기 작성 / 댓글 작성"]
-    B --> H["축제 드로워"]
-    A --> I["피드 탭"]
-    A --> J["코스 탭"]
-    A --> K["마이 탭"]
+graph TD
+    app["앱 진입"] --> map["지도 탭"]
+    map --> marker["마커 선택"]
+    marker --> detail["장소 상세 드로워"]
+    detail --> stamp["스탬프 적립"]
+    detail --> reviewList["후기 목록 확인"]
+    reviewList --> reviewWrite["후기 작성 / 댓글 작성"]
+    map --> festival["축제 드로워"]
+    app --> feed["피드 탭"]
+    app --> course["코스 탭"]
+    app --> my["마이 탭"]
 ```
 
 - 핵심 태스크는 "지도에서 흥미 유발 → 장소 상세 → 스탬프/후기/코스" 흐름으로 설계합니다.
@@ -339,13 +345,13 @@ flowchart TD
 ## 6-2. 시스템 구성도
 
 ```mermaid
-flowchart LR
-    A["Web Client"] --> B["Cloudflare Worker / FastAPI API"]
-    M["Mobile App Repo"] --> B
-    B --> C["Supabase / SQLAlchemy"]
-    B --> D["External OAuth Providers"]
-    B --> E["Public Data APIs"]
-    B --> F["Storage"]
+graph LR
+    web["Web Client"] --> api["Cloudflare Worker / FastAPI API"]
+    mobile["Mobile App Repo"] --> api
+    api --> db["Supabase / SQLAlchemy"]
+    api --> oauth["External OAuth Providers"]
+    api --> publicdata["Public Data APIs"]
+    api --> storage["Storage"]
 ```
 
 - 클라이언트
@@ -727,4 +733,3 @@ flowchart LR
 - 재조정이 필요한 항목
   - 기술 스택 서술은 웹/모바일 분리 현실을 반영해야 함
   - 운영정책은 앱 레포와 분리해도 백엔드 원본 레포 중심으로 유지해야 함
-
