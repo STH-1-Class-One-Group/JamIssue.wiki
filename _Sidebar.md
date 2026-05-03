@@ -1,5 +1,8 @@
 - [Home](Home)
 - [Development Guide](Development-Guide)
+- [Agent Plan Template](Agent-Plan-Template)
+- [Refactor Agent Handoff](Refactor-Agent-Handoff)
+- [GitHub Label Convention](GitHub-Label-Convention)
 - [Dodecagon Dev Framework](Dodecagon-Dev-Framework)
 - [Architecture Overview](Architecture-Overview)
 - [API Compatibility Policy](API-Compatibility-Policy)
