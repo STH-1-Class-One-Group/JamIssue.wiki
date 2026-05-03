@@ -63,3 +63,76 @@ PowerShell에서 이슈 본문을 작성할 때 Markdown 백틱이 깨질 수 �
 - [리팩터 로드맵](Refactor-Roadmap)
 - [Agent Plan Template](Agent-Plan-Template)
 - [Refactor Agent Handoff](Refactor-Agent-Handoff)
+
+## 상세 작업 단위 기준
+
+작업 단위는 아래 중 하나로 유지합니다.
+
+| 작업 유형 | 예시 | 주의 |
+| --- | --- | --- |
+| feature | 새 사용자 기능 | PRD/릴리즈 노트 필요 |
+| fix | 버그 수정 | 재현 조건과 회귀 테스트 필요 |
+| refactor | 구조 개선 | 동작/copy/API shape 변경 금지 |
+| docs | 문서 수정 | `[skip ci]` 가능 여부 확인 |
+| test | 테스트 보강 | fixture 문구 임의 변경 금지 |
+| chore | 운영 정리 | 사용자 영향 없음 명시 |
+
+## 리팩터링 체크리스트
+
+- [ ] 어떤 책임 경계를 개선하는지 명시
+- [ ] 사용자-facing copy 변경 없음
+- [ ] API path/response shape 변경 없음
+- [ ] DB schema 변경 없음
+- [ ] OAuth 성공 경로 변경 없음
+- [ ] 테스트 또는 검증 명령 실행
+- [ ] 관련 이슈 체크리스트에 근거 기록
+
+## 로컬 검증 세부
+
+Frontend/Worker:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:unit
+npm run build
+```
+
+전체 검증이 필요할 때:
+
+```bash
+npm run test:all
+```
+
+FastAPI:
+
+```bash
+cd backend
+python -m pytest tests
+```
+
+## 문서 작성 기준
+
+Repo docs:
+
+- 코드와 함께 버전 관리되어야 하는 기준을 둡니다.
+- PR과 함께 review됩니다.
+
+GitHub Wiki:
+
+- 사람이 빠르게 찾아야 하는 운영/설계/인수인계 기준을 둡니다.
+- 한글 문서를 기본으로 합니다.
+- Agent 주입용 문서만 영어를 유지합니다.
+
+## 에이전트 위임 기준
+
+다른 agent에게 맡기기 전 확인:
+
+- parent issue가 있는가?
+- sub issue가 있는가?
+- checklist가 있는가?
+- 완료 판단 근거가 정의됐는가?
+- 금지 변경 사항이 적혀 있는가?
+- handoff 문서가 연결됐는가?
+
+없으면 구현을 시작하지 않습니다.

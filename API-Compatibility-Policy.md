@@ -76,3 +76,95 @@ API 변경 PR은 아래 근거를 남겨야 합니다.
 - [아키텍처 개요](Architecture-Overview)
 - [배포 런북](Deploy-Runbook)
 - [인증과 계정](Auth-and-Identity)
+
+## 상세 계약 분류
+
+### 반드시 유지할 계약
+
+| 계약 | 설명 |
+| --- | --- |
+| endpoint path | web/app client가 직접 호출하는 URL |
+| HTTP method | GET/POST/PATCH/DELETE 의미 |
+| success status | 성공 응답 status code |
+| error status | 인증/권한/검증 실패 status |
+| response field name | client parser가 의존하는 key |
+| response field type | string/number/boolean/array/object/null 가능성 |
+| pagination | cursor, page, limit 의미 |
+| auth cookie/session | 로그인 상태 판단 방식 |
+| SSE event name | client event listener가 의존 |
+
+### 변경 가능하지만 기록이 필요한 계약
+
+- 새 optional field 추가
+- 새 endpoint 추가
+- 새 enum value 추가
+- error detail field 추가
+- pagination metadata 추가
+- deprecated field 병행 제공
+
+## Breaking change 예시
+
+금지 예시:
+
+- `reviews`를 `reviewItems`로 rename
+- `id` type을 number에서 string으로 변경
+- empty list를 `null`로 변경
+- 401을 200 + error body로 변경
+- `created_at` format 변경
+- notification event name 변경
+- Kakao login callback path 변경
+
+## 호환 변경 예시
+
+허용 가능:
+
+- 기존 response에 `isNew` optional field 추가
+- 새 API version endpoint 추가
+- 기존 field 유지 + 새 field 추가
+- deprecated 문서화 후 일정 기간 병행
+
+## Provider-side test 기준
+
+테스트는 “현재 구현이 맞다”가 아니라 “기존 client가 계속 동작한다”를 증명해야 합니다.
+
+검증 항목:
+
+- required field 존재
+- optional field 누락 시 client-safe
+- empty state shape
+- auth required endpoint의 anonymous response
+- forbidden response
+- not found response
+- pagination metadata
+- notification event payload
+
+## PR 체크리스트
+
+API 변경 PR에는 아래를 포함합니다.
+
+- [ ] 변경 endpoint 목록
+- [ ] 기존 response shape 유지 여부
+- [ ] 추가 field 여부
+- [ ] 제거/rename/type change 없음 확인
+- [ ] web 영향 확인
+- [ ] app 영향 확인 또는 app 레포 전달 필요 여부
+- [ ] 테스트 결과
+
+## 앱 레포와의 공유 방식
+
+앱 레포에는 이 문서를 공유 기준으로 전달합니다.
+
+앱 레포가 참고해야 할 것:
+
+- API base URL
+- 인증/session 방식
+- response shape
+- error handling
+- notification strategy
+
+이 저장소가 책임질 것:
+
+- provider-side contract
+- backend security
+- data quality
+- deployment stability

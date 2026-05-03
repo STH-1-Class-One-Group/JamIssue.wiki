@@ -72,3 +72,105 @@ Callback URI:
 - [API 호환성 정책](API-Compatibility-Policy)
 - [배포 런북](Deploy-Runbook)
 - [알림 SSE 구조](Notification-SSE-Architecture)
+
+## 상세 OAuth 흐름
+
+### 시작
+
+사용자가 Naver/Kakao 로그인 버튼을 누르면 Worker는 provider 인증 URL을 생성합니다.
+
+필수 요소:
+
+- provider client id
+- redirect URI
+- state
+- scope
+- frontend return URL
+
+state는 callback에서 반드시 검증합니다.
+
+### callback
+
+callback에서 처리할 것:
+
+1. `code` 존재 확인
+2. `state` 일치 확인
+3. provider token endpoint 호출
+4. access token 확인
+5. provider profile 조회
+6. `user_identity` 조회
+7. 없으면 service user와 identity 생성
+8. session 발급
+9. frontend로 redirect
+
+### 실패 처리
+
+| 실패 | 처리 |
+| --- | --- |
+| code 없음 | 로그인 실패로 redirect |
+| state mismatch | 인증 실패 처리 |
+| token exchange 실패 | provider 오류로 처리 |
+| profile 조회 실패 | 인증 실패 처리 |
+| session secret 없음 | 503으로 차단 |
+| DB 저장 실패 | 계정 생성 실패 처리 |
+
+## 계정과 identity 분리 이유
+
+provider identity를 service user와 분리하는 이유:
+
+- 같은 사용자가 여러 provider를 쓸 수 있습니다.
+- provider id는 서비스 user id와 의미가 다릅니다.
+- provider 장애가 service account를 직접 훼손하면 안 됩니다.
+- 앱 전환 후에도 내부 user id를 안정적으로 유지해야 합니다.
+
+## 세션 기준
+
+session에는 최소한 아래 정보만 담습니다.
+
+- service user id
+- provider 또는 identity hint
+- 만료 시각
+- 서명 정보
+
+담지 말아야 할 것:
+
+- provider access token 원문
+- service key
+- 불필요한 개인정보
+
+## 권한 기준
+
+사용자 데이터 접근은 session user 기준입니다.
+
+검증 대상:
+
+- 내 마이페이지
+- 내 알림
+- 내 스탬프
+- 내 리뷰 수정/삭제
+- 내 댓글 수정/삭제
+- 내 코스 수정/삭제
+
+운영자 권한은 일반 사용자 UI에 노출하지 않는 방향이 우선입니다. 별도 관리자 도메인은 아직 미정입니다.
+
+## 앱 전환 시 주의
+
+별도 앱 레포가 생겨도 backend 인증 계약은 이 저장소가 소유합니다.
+
+앱에서 필요한 것:
+
+- OAuth 시작 URL
+- callback 후 session 처리 방식
+- `/api/auth/me` 또는 equivalent user 확인
+- session 만료 handling
+- 인증 실패 error shape
+
+## 테스트 시나리오
+
+- Kakao provider 설정 조회
+- Naver provider 설정 조회
+- OAuth state mismatch 실패
+- session secret 누락 시 OAuth/session 발급 차단
+- 로그인 후 `/api/auth/me` 성공
+- 익명 사용자 protected endpoint 실패
+- 다른 사용자 데이터 접근 실패

@@ -88,3 +88,80 @@ Worker-first SOLID 리팩터 부모/서브 이슈는 아래 라벨을 사용합�
 - `quality:solid`
 
 기존 이슈에 붙은 라벨은 삭제 후 재생성하지 않습니다. 이름 변경이 필요하면 GitHub label rename으로 연결을 보존합니다.
+
+## 상세 운영 규칙
+
+### 새 이슈 생성 시
+
+필수:
+
+- 작업 유형에 맞는 `type:*`
+- 작업 영역에 맞는 `area:*`
+- 계획 작업이면 `priority:*`
+
+권장:
+
+- 아키텍처 관련이면 `topic:architecture`
+- 보안 관련이면 `topic:security`
+- OAuth 관련이면 `topic:oauth`
+- SOLID 리팩터면 `quality:solid`
+- CodeQL finding이면 `quality:codeql`
+
+### PR 라벨
+
+PR 라벨은 연결된 이슈의 핵심 라벨을 따라갑니다.
+
+예시:
+
+- Worker 리팩터 PR: `type:refactor`, `area:worker-backend`, `quality:solid`
+- 문서 PR: `type:docs`, `area:docs`
+- 배포 워크플로우 수정: `type:chore`, `area:ci`, `topic:deployment`
+- 보안 수정: `type:security`, `topic:security`, `priority:critical` 또는 `priority:high`
+
+## 금지되는 라벨
+
+아래처럼 임의 단어 라벨을 새로 만들지 않습니다.
+
+- `solid`
+- `architecture`
+- `urgent`
+- `worker`
+- `cleanup`
+- `misc`
+
+대신 prefix 라벨을 사용합니다.
+
+| 나쁜 예 | 좋은 예 |
+| --- | --- |
+| `solid` | `quality:solid` |
+| `architecture` | `topic:architecture` |
+| `worker` | `area:worker-backend` |
+| `urgent` | `priority:critical` |
+| `cleanup` | `type:chore` 또는 `type:refactor` |
+
+## 라벨 변경 절차
+
+1. 기존 라벨이 이슈/PR에 붙어 있는지 확인합니다.
+2. 삭제하지 않고 rename 가능한지 확인합니다.
+3. 새 convention에 맞는 이름을 정합니다.
+4. GitHub label rename으로 연결을 유지합니다.
+5. 관련 이슈가 새 이름을 반영하는지 확인합니다.
+
+## 이슈 계층과 라벨
+
+부모 이슈:
+
+- 전체 작업 성격과 영역 라벨을 가집니다.
+- `priority:*`를 반드시 가집니다.
+- 관련 topic/quality 라벨을 포함합니다.
+
+서브 이슈:
+
+- 부모 이슈와 핵심 라벨을 공유합니다.
+- 세부 영역이 다르면 `area:*`를 추가합니다.
+- 상태가 막히면 `status:blocked`를 추가합니다.
+
+완료 후:
+
+- closed 상태만으로 충분하면 `status:*`는 제거할 수 있습니다.
+- 릴리즈 노트에는 label보다 issue/PR 링크를 우선 기록합니다.

@@ -70,3 +70,113 @@ Naver/Kakao 개발자 콘솔에는 운영 API callback 주소를 등록합니다
 - [트러블슈팅](Troubleshooting)
 - [API 호환성 정책](API-Compatibility-Policy)
 - [인증과 계정](Auth-and-Identity)
+
+## 상세 배포 절차
+
+### 코드 변경 PR
+
+1. PR이 `main`을 대상으로 하는지 확인합니다.
+2. CI가 `lint`, `typecheck`, `test`, `build`를 통과하는지 확인합니다.
+3. Worker 관련 변경이면 Worker 배포 workflow가 실행되는지 확인합니다.
+4. Frontend 관련 변경이면 Pages 배포 workflow가 실행되는지 확인합니다.
+5. 배포 완료 후 smoke와 protected smoke를 확인합니다.
+6. 운영 도메인에서 수동 확인이 필요한 경우 직접 접속합니다.
+
+### 문서-only 변경
+
+문서-only 변경은 운영 배포가 필요하지 않습니다.
+
+권장:
+
+- 커밋 메시지에 `[skip ci]` 사용
+- Wiki-only 변경은 Wiki repository에만 push
+- repo docs 변경은 PR 본문에 배포 영향 없음 명시
+
+확인:
+
+- 코드 파일이 섞이지 않았는지
+- `package.json`, workflow, Worker 파일이 변경되지 않았는지
+- GitHub Actions가 불필요하게 실행되지 않았는지
+
+## GitHub Actions 기준
+
+| Workflow | 목적 | 실행 기준 |
+| --- | --- | --- |
+| CI | lint/typecheck/test/build | 코드 PR 또는 main 변경 |
+| Cloudflare Pages | 프론트 배포 | 프론트 관련 main 변경 |
+| Cloudflare Worker | API 배포 | Worker 관련 main 변경 |
+| production smoke | 운영 확인 | 배포 후 확인 |
+| protected smoke | 인증 필요 경로 확인 | 보호 경로 변경 또는 운영 smoke |
+| node cache image | node 의존성 캐시 | 캐시 이미지 갱신 |
+
+## 환경 변수 상세
+
+### Pages 변수
+
+| 변수 | 용도 |
+| --- | --- |
+| `PUBLIC_APP_BASE_URL` | 프론트가 호출할 API base URL |
+
+### Worker variables
+
+| 변수 | 용도 |
+| --- | --- |
+| `APP_FRONTEND_URL` | OAuth 완료 후 돌아갈 프론트 URL |
+| `APP_CORS_ORIGINS` | 허용할 CORS origin |
+| `APP_NAVER_LOGIN_CALLBACK_URL` | Naver OAuth callback |
+| `APP_KAKAO_LOGIN_CALLBACK_URL` | Kakao OAuth callback |
+| `PUBLIC_APP_BASE_URL` | 외부에 노출되는 API base URL |
+
+### Worker secrets
+
+| Secret | 용도 |
+| --- | --- |
+| Naver client id | Naver OAuth |
+| Naver client secret | Naver OAuth token exchange |
+| Kakao REST API key | Kakao OAuth |
+| Kakao client secret | Kakao OAuth token exchange |
+| Supabase URL | Supabase REST endpoint |
+| Supabase service key | 서버 측 데이터 접근 |
+| Session secret | session 서명 |
+| Public import token | 내부 import 보호 |
+
+## 배포 실패 대응
+
+| 증상 | 확인 |
+| --- | --- |
+| GitHub Actions에는 배포가 안 보임 | Cloudflare 자동 배포인지, skip ci인지 확인 |
+| Cloudflare에는 최신 배포가 있음 | Pages/Worker 자체 배포 로그 확인 |
+| smoke 실패 | API base URL, Worker env, session secret 확인 |
+| OAuth callback 실패 | provider console redirect URI와 Worker env 비교 |
+| CORS 실패 | `APP_CORS_ORIGINS` 확인 |
+| protected smoke 실패 | session 발급, cookie domain, secret 확인 |
+
+## 롤백 기준
+
+롤백이 필요한 경우:
+
+- 운영 접속 불가
+- 로그인 전체 실패
+- API bootstrap 실패
+- data shape 변경으로 프론트 렌더 실패
+- 보안 secret 누락으로 session 발급 실패
+
+우선순위:
+
+1. Cloudflare 이전 배포 rollback 가능 여부 확인
+2. main revert PR 생성
+3. Worker env/secret 누락이면 코드 rollback보다 설정 복구 우선
+4. 데이터 문제면 [데이터 운영](Data-Operations) 기준으로 복구
+
+## 배포 완료 체크리스트
+
+- [ ] GitHub Actions 필수 check 통과
+- [ ] Cloudflare Pages 최신 배포 확인
+- [ ] Cloudflare Worker 최신 배포 확인
+- [ ] `GET /api/health` 확인
+- [ ] `GET /api/auth/providers` 확인
+- [ ] `GET /api/bootstrap` 확인
+- [ ] 운영 웹 접속 확인
+- [ ] OAuth provider 진입 확인
+- [ ] protected smoke 확인
+- [ ] 관련 issue/PR에 배포 근거 기록
