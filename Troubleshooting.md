@@ -1,27 +1,60 @@
-# Troubleshooting
+# 트러블슈팅
 
 ## 배포가 안 보일 때
-- GitHub Actions 워크플로 이름과 실제 배포 잡 이름을 구분해서 확인합니다.
-- 운영 배포는 Cloudflare Pages / Worker 기준입니다.
-- `main` 반영 후에는 `deploy-pages`, `deploy-worker`, `smoke`, `protected-smoke`까지 봅니다.
 
-## smoke 실패 시
-- public smoke와 protected smoke를 구분해서 확인합니다.
-- 인증/세션/권한 문제인지 먼저 분리합니다.
+GitHub Actions에 보이는 workflow 이름과 Cloudflare 실제 배포 시간은 다를 수 있습니다.
 
-## 코드 품질 경고가 남을 때
-- GitHub UI 경고와 실제 코드 문제를 구분합니다.
-- stale finding인지 exact finding인지 먼저 확인합니다.
+확인 순서:
+
+1. GitHub Actions의 `deploy-pages`, `deploy-worker`, `smoke`, `protected-smoke` 실행 여부 확인
+2. Cloudflare Pages/Worker 최근 배포 시간 확인
+3. 문서-only 변경인지 코드 변경인지 확인
+4. `[skip ci]`가 포함된 커밋인지 확인
 
 ## 문서-only 변경인데 배포가 돌 때
-- `[skip ci]` 적용 여부를 확인합니다.
-- GitHub Pages legacy 배포가 꺼져 있는지 확인합니다.
 
-## UTF-8 깨짐 발생 시
-- 깨진 문자열만 최소 범위로 복구합니다.
-- 로컬 UTF-8 무결성 검사를 함께 통과시킵니다.
+워크플로우 조건을 확인합니다.
 
-## 로그인 제공자 문제
-- provider client id / secret 누락 여부
-- callback URL 일치 여부
-- Worker 환경 변수 반영 여부를 먼저 봅니다.
+- docs/wiki-only 변경인지
+- path filter가 있는지
+- `[skip ci]`가 반영되는지
+- Pages 배포와 Worker 배포가 분리되어 있는지
+
+## GitHub 로그인 UI가 뜰 때
+
+자동화 작업에서는 브라우저 로그인이나 계정 선택 UI를 열지 않습니다.
+
+권장 경로:
+
+- `gh auth token`
+- Git Credential Manager token
+- GitHub REST API
+
+## Markdown이 깨질 때
+
+PowerShell에서 백틱은 escape 문자입니다.
+
+증상:
+
+- `` `refactor` ``가 `\refactor`처럼 깨짐
+- 줄바꿈이 literal `\n`으로 들어감
+
+대응:
+
+- single-quoted here-string 사용
+- REST patch 후 `\refactor`, literal `\n` 존재 여부 확인
+
+## UTF-8이 깨질 때
+
+확인할 것:
+
+- 문서가 UTF-8로 저장됐는지
+- PowerShell 출력 인코딩이 UTF-8인지
+- 한글 본문을 잘못된 인코딩으로 재저장하지 않았는지
+- wiki clone과 repo clone의 문서가 섞이지 않았는지
+
+## 관련 문서
+
+- [개발 가이드](Development-Guide)
+- [배포 런북](Deploy-Runbook)
+- [Refactor Agent Handoff](Refactor-Agent-Handoff)

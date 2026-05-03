@@ -1,123 +1,78 @@
-# API Compatibility Policy
+# API 호환성 정책
 
-This page defines the backend/API compatibility policy for JamIssue.
+## 목적
 
-The mobile app may live in a separate repository, but the API implementation and backend behavior are owned here. This wiki page is the source of truth for how the shared backend must remain safe for both the web app and the mobile app.
+JamIssue의 웹과 별도 앱 레포가 같은 백엔드를 믿고 사용할 수 있도록 API 계약을 보존합니다.
 
-## Ownership
+운영 백엔드는 이 저장소가 소유합니다. 앱 레포는 소비자입니다. 따라서 API 호환성 검증은 앱 레포에만 맡기지 않고 이 저장소에서 provider-side 기준으로 지켜야 합니다.
 
-- This repository owns the backend API, database behavior, authentication flow, notification flow, and public data behavior.
-- The mobile app repository is a consumer of this backend.
-- API compatibility rules must be enforced in this repository, not only in the mobile app repository.
-- The mobile app may keep consumer-side tests, but provider-side compatibility must be guarded here.
+## 소유 범위
 
-## Compatibility Rules
+이 저장소가 소유하는 것:
 
-Backend changes must be additive by default.
+- Worker API
+- 인증/session 동작
+- 데이터베이스 동작
+- 알림 payload
+- 공공데이터 import 동작
+- Storage 접근 정책
 
-Do not make these changes without an explicit compatibility plan:
+앱 레포가 소유하는 것:
 
-- Remove an existing response field.
-- Rename an existing response field.
-- Change a field type.
-- Change enum/string values that clients already depend on.
-- Change success status codes.
-- Change error response shape.
-- Change authentication/session behavior.
-- Change notification event names or payload shapes.
-- Change pagination cursor semantics.
-- Change public data visibility behavior.
+- API 응답 parsing
+- 앱 UI 상태
+- offline/network error 처리
+- push/realtime 표시 방식
 
-Preferred change pattern:
+## 호환성 원칙
 
-- Add a new field instead of renaming/removing an old field.
-- Add a new endpoint instead of changing an existing endpoint incompatibly.
-- Keep old fields until both web and mobile are migrated.
-- Mark fields as deprecated in documentation before removal.
-- Keep error objects stable and add detail fields only when needed.
+Backend 변경은 기본적으로 additive해야 합니다.
 
-## Provider-Side Contract Tests
+명시적인 호환성 계획 없이 금지되는 변경:
 
-This repository should keep tests for API contracts that both clients depend on.
+- 기존 response field 삭제
+- 기존 response field 이름 변경
+- field type 변경
+- client가 의존하는 enum/string 값 변경
+- success status code 변경
+- error response shape 변경
+- 인증/session 동작 변경
+- notification event name 또는 payload shape 변경
+- pagination cursor 의미 변경
+- public data visibility 변경
 
-Priority endpoints:
+## 권장 변경 방식
+
+- 기존 field를 바꾸지 말고 새 field를 추가합니다.
+- 기존 endpoint를 깨뜨리지 말고 새 endpoint를 추가합니다.
+- web/app migration이 끝날 때까지 old field를 유지합니다.
+- 제거 전 문서에서 deprecated 상태를 명시합니다.
+- error object는 안정적으로 유지하고 detail field만 추가합니다.
+
+## 우선 계약 테스트 endpoint
 
 - `GET /api/bootstrap`
-- `GET /api/map/bootstrap`
+- `GET /api/map-bootstrap`
 - `GET /api/auth/me`
-- `GET /api/my`
-- `GET /api/reviews`
+- `GET /api/my/summary`
+- `GET /api/review-feed`
 - `POST /api/reviews`
-- `GET /api/reviews/{review_id}/comments`
-- `POST /api/reviews/{review_id}/comments`
-- `GET /api/routes/community`
-- `POST /api/routes`
+- `GET /api/community-routes`
 - `GET /api/my/notifications`
-- Notification SSE stream endpoints
+- Notification SSE stream
 
-Contract tests should verify:
+## 완료 판단 근거
 
-- Required fields exist.
-- Field types are stable.
-- Empty states are stable.
-- Error status and error response shape are stable.
-- Pagination fields are stable.
-- Auth-required endpoints reject anonymous requests consistently.
+API 변경 PR은 아래 근거를 남겨야 합니다.
 
-## Consumer-Side App Tests
+- 응답 shape가 유지됐다는 테스트 또는 diff
+- 인증 required endpoint의 anonymous 거부 확인
+- empty state 응답 확인
+- error shape 유지 확인
+- web/app 영향 여부 기록
 
-The mobile app repository should keep consumer-side tests for:
+## 관련 문서
 
-- API response parsing.
-- Empty state rendering.
-- Authentication failure handling.
-- Session expiration handling.
-- Offline/network error handling.
-- Push or realtime notification UI behavior if applicable.
-
-These tests do not replace provider-side tests in this repository. They only verify that the app consumes the shared API correctly.
-
-## Release Discipline
-
-Before merging backend changes in this repository:
-
-- Run backend tests.
-- Run API-related regression tests.
-- Keep `main` CI green.
-- Keep smoke and protected-smoke green.
-- Check CodeQL findings.
-- Check Dependabot alerts.
-- Confirm the change is backward-compatible for both web and mobile.
-
-If a breaking change is unavoidable:
-
-- Create a migration plan first.
-- Update this wiki.
-- Update the mobile app repository.
-- Deploy additive compatibility first.
-- Remove old behavior only after both clients no longer use it.
-
-## Data Quality Policy
-
-Backend reliability also depends on data quality.
-
-Important checks:
-
-- Places must have valid coordinates.
-- Public places must have required display fields.
-- Representative images should be valid or intentionally absent.
-- Hidden places must not appear in public bootstrap responses.
-- Event/festival data should not point to invalid or missing place records.
-- Notification records should reference valid users and target entities when applicable.
-
-Data quality scripts and smoke checks should live in this repository because this repository owns the backend and public data pipeline.
-
-## Practical Rule
-
-The web app and mobile app can be developed separately, but they must trust the same backend contract.
-
-Therefore:
-
-- The backend contract is defined here.
-- The mobile app consumes that contract.
-- Breaking changes must be prevented here before they reach either client.
+- [아키텍처 개요](Architecture-Overview)
+- [배포 런북](Deploy-Runbook)
+- [인증과 계정](Auth-and-Identity)

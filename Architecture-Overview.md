@@ -1,114 +1,91 @@
-# Architecture Overview
+# 아키텍처 개요
 
-## 시스템 계층 개요
+## 결론
+
+JamIssue는 Worker-first BFF + 모듈형 모놀리식 + React Coordinator 패턴에 가깝습니다.
+
+MSA가 아니라, 웹/앱이 보기 좋은 API 응답을 Worker가 조립해서 내려주는 구조입니다.
+
+## 운영 흐름
 
 ```mermaid
 flowchart LR
-    A["React UI"] --> B["Coordinator hooks"]
-    B --> C["API client / stores"]
-    C --> D["FastAPI routers"]
-    D --> E["Services"]
-    E --> F["Repositories"]
-    F --> G["SQLAlchemy / Supabase / storage"]
+    A["React 웹앱"] --> B["Cloudflare Pages"]
+    B --> C["Cloudflare Worker API"]
+    C --> D["Supabase REST"]
+    C --> E["Supabase Storage"]
+    C --> F["Kakao/Naver OAuth"]
 ```
 
-JamIssue는 프론트와 백엔드 모두 계층화된 구조를 유지하면서, 상위 orchestration과 하위 데이터 접근 경계를 분리하는 방향으로 유지보수하고 있습니다.
+## Backend 기준
 
-## 백엔드 구조
+운영 기준 백엔드는 Cloudflare Worker입니다.
 
-- `routers/`: API 엔드포인트 진입점
-- `services/`: 비즈니스 로직
-- `repositories/`: 데이터 접근
-- `repository_support*`: 공통 helper
-- `config*`: 설정 및 환경 파싱
-- `storage*`: 저장소 관련 로직
+역할:
 
-### 백엔드 계층 다이어그램
+- API 라우팅
+- 인증/session 처리
+- Supabase REST 호출
+- 프론트가 바로 소비할 DTO 조립
+- OAuth provider adapter 역할
+
+FastAPI는 완전히 폐기된 것이 아니라 local/fallback/legacy origin 성격으로 남아 있습니다.
+
+FastAPI 구조:
 
 ```mermaid
 flowchart TD
-    A["APIRouter"] --> B["Service layer"]
-    B --> C["Repository facade"]
-    C --> D["Repository modules"]
-    D --> E["SQLAlchemy Session"]
-    D --> F["External storage"]
+    A["Router"] --> B["Service"]
+    B --> C["Repository"]
+    C --> D["DB Model"]
 ```
 
-### 백엔드 런타임 흐름
+## Frontend 기준
 
-- `main.py` 는 앱 조립과 라우터 등록 중심입니다.
-- 인증, 마이페이지, 리뷰, 관리자 기능은 `router -> service -> repository` 흐름을 따릅니다.
-- `repository_normalized` 는 호환 façade 성격을 유지하되, 실제 query와 write 책임은 세부 repository로 계속 이동하는 방향을 사용합니다.
-- `storage` 는 adapter 중심으로, `config` 는 설정 파싱 중심으로 정리되어 있습니다.
-
-## 프론트 구조
-
-- 상위 App coordinator가 화면 상태를 조합합니다.
-- `useApp*` 계열 hook이 데이터, 액션, 라우팅, 초기화 흐름을 분담합니다.
-- 주요 화면 컴포넌트는 orchestration과 render responsibility를 분리합니다.
-
-### 프론트 계층 다이어그램
+프론트는 단순 view가 아니라 SPA client입니다.
 
 ```mermaid
 flowchart TD
     A["App.tsx"] --> B["Coordinator hooks"]
-    B --> C["State / loaders / actions / navigation"]
-    C --> D["Stores and API client"]
-    B --> E["Stage components"]
+    B --> C["State / loaders / actions"]
+    C --> D["API client / stores"]
+    B --> E["Stage view components"]
     E --> F["Leaf components"]
 ```
 
-### 프론트 런타임 흐름
+주요 패턴:
 
-- `App.tsx` 는 coordinator 반환값을 받아 stage와 UI에 전달합니다.
-- 상위 hook은 state, loaders, actions, navigation, bootstrap 책임을 나눠 가집니다.
-- 최근 리팩토링 기준으로 `route actions`, `tab loaders`, `shell navigation`, `bootstrap`, `view models`는 보조 helper와 binding 계층을 통해 결합도를 낮췄습니다.
+- `useAppShellCoordinator`가 상태, 서비스, action, effect를 조합합니다.
+- stage props hook이 화면 컴포넌트에 필요한 props만 전달합니다.
+- 화면 컴포넌트는 데이터 fetch보다 렌더링 책임에 집중합니다.
 
-## 인증과 계정 구조
+## 적용된 패턴
 
-```mermaid
-flowchart TD
-    A["Provider login button"] --> B["Worker/FastAPI auth entry"]
-    B --> C["Provider OAuth exchange"]
-    C --> D["user_identity lookup or create"]
-    D --> E["user session issue"]
-    E --> F["Frontend auth query handling"]
+| 패턴 | 적용 위치 | 설명 |
+| --- | --- | --- |
+| BFF | Worker API | 화면과 앱이 쓰기 좋은 응답을 조립 |
+| Front Controller | Worker routing | route dispatch를 중앙화 |
+| Composition Root | Worker index | 서비스 의존성 조립 |
+| Repository | FastAPI, Worker 개선 목표 | 데이터 접근 책임 분리 |
+| Mapper / DTO Assembler | base data, API response | row를 클라이언트 DTO로 변환 |
+| Coordinator | React hooks | 화면 상태와 action 조합 |
+
+## 현재 리팩터 목표
+
+Worker 내부를 다음 구조에 가깝게 정리합니다.
+
+```text
+request
+-> routing
+-> use case / service
+-> repository or external adapter
+-> mapper / DTO assembler
+-> response
 ```
 
-- 계정과 provider identity를 분리합니다.
-- `user` 는 서비스 계정입니다.
-- `user_identity` 는 외부 provider 연결입니다.
-- 같은 이메일이어도 자동 병합하지 않습니다.
+## 관련 문서
 
-## 실시간 알림 구조
-
-```mermaid
-flowchart LR
-    A["Comment or reply"] --> B["Notification row create"]
-    B --> C["Broker publish"]
-    C --> D["SSE stream"]
-    D --> E["notification-store"]
-    E --> F["Badge / panel UI"]
-```
-
-- 알림 목록은 REST로 조회합니다.
-- 실시간 반영은 SSE 스트림으로 수행합니다.
-- `created`, `read`, `all-read`, `deleted`, `heartbeat` 이벤트를 구분합니다.
-
-## 설계 원칙
-
-- public behavior는 유지
-- mixed responsibility는 줄이기
-- helper/module 분리 시 불필요한 indirection은 피하기
-- 과분할보다 명확한 책임 경계를 우선
-- façade는 호환성 가치가 있을 때만 유지
-
-## 관련 위키
-
-- [PRD Compliance](PRD-Compliance)
-- [Screen Spec](Screen-Spec)
-- [Auth and Identity](Auth-and-Identity)
-- [Notification SSE Architecture](Notification-SSE-Architecture)
-- [Community Routes](Community-Routes)
-- [Code Flow Diagrams](Code-Flow-Diagrams)
-- [Refactor Roadmap](Refactor-Roadmap)
+- [API 호환성 정책](API-Compatibility-Policy)
+- [인증과 계정](Auth-and-Identity)
+- [리팩터 로드맵](Refactor-Roadmap)
+- [Refactor Agent Handoff](Refactor-Agent-Handoff)

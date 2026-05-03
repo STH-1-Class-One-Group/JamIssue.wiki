@@ -1,146 +1,59 @@
-# Refactor Roadmap
+# 리팩터 로드맵
 
-JamIssue 리팩토링은 대규모 구조 정리 단계를 대부분 마쳤고, 현재는 기능 개발을 방해하던 혼합 책임과 결합도를 줄인 상태에서 유지 단계로 들어갔습니다. 이 페이지는 앞으로의 방향을 기록하는 운영용 로드맵입니다.
+## 현재 판단
 
-## 현재 평가
+JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장기적으로 안전하게 유지할 수 있는 구조가 필요합니다.
 
-- 현재 기준 릴리즈: `1.2.4`
-- 현재 상태: 구조 리팩토링 대공사 완료, 유지보수 단계 진입
-- 설계 평가: SOLID 원칙을 실무적으로 우수한 수준에서 준수
-- 원칙: 앞으로는 무조건 더 쪼개기보다 결합도, 계약 경계, 운영성 기준으로 판단
+현재 구조는 Worker-first BFF + 모듈형 모놀리식입니다. 큰 방향은 맞지만 Worker 내부 일부 책임이 아직 섞여 있어 SOLID “우수” 수준이라고 단정하기에는 부족합니다.
 
-## 로드맵 개요
+## 해결하려는 문제
 
-```mermaid
-flowchart TD
-    A["운영 안정화"] --> A1["배포/스모크/권한 체계 유지"]
-    A1 --> A2["문서 및 운영 절차 최신화"]
+| 문제 | 영향 |
+| --- | --- |
+| Worker service 내부 책임 혼합 | 리뷰와 테스트가 어려워짐 |
+| Supabase REST 직접 호출 분산 | 의존성 경계가 약해짐 |
+| 느슨한 타입 | API 호환성과 권한 안정성 검증이 어려워짐 |
+| 완료 근거 없는 작업 진행 | 다른 agent가 맥락 없이 이어받기 어려움 |
 
-    B["프론트 구조 유지"] --> B1["상위 orchestration 결합도 점검"]
-    B1 --> B2["필요 시 책임 재조정"]
-    B2 --> B3["과분할 여부 재평가"]
+## 현재 리팩터 Epic
 
-    C["백엔드 구조 유지"] --> C1["repository/service/model 계약 점검"]
-    C1 --> C2["운영 데이터 경로 안정성 유지"]
-    C2 --> C3["권한/감사 경계 강화"]
+부모 이슈:
 
-    D["다음 기능 준비"] --> D1["운영 콘솔 방향 확정"]
-    D1 --> D2["기능 개발 우선순위 확정"]
-```
+- [#199 Epic: Worker-first backend SOLID hardening](https://github.com/STH-1-Class-One-Group/JamIssue/issues/199)
 
-## 1. 완료된 핵심 정리
+서브 이슈:
 
-상태: DONE  
-우선순위: 최고  
-성격: 구조 리팩토링 마감
+- [#200 Baseline audit and refactor gate](https://github.com/STH-1-Class-One-Group/JamIssue/issues/200)
+- [#201 Worker contracts and dependency boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/201)
+- [#202 Base data read-model split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/202)
+- [#203 Review domain service split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/203)
+- [#204 My/community/admin service boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/204)
+- [#205 Routing runtime cleanup](https://github.com/STH-1-Class-One-Group/JamIssue/issues/205)
+- [#206 Docs and release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206)
 
-### 완료 범위
+## 작업 순서
 
-- 상위 프론트 orchestration 훅과 화면 조합 책임 분리
-- `repository_normalized`, `storage`, `config`, `repository_support` 등 백엔드 핵심 혼합 책임 정리
-- API 모델 계약과 ORM 선언의 도메인별 분리
-- 공공 행사 서비스와 운영 스크립트의 책임 분리
-- worker auth, 배포/문서-only 동작, code quality 경고, UTF-8 깨짐 정리
+1. 기준선 기록
+2. Worker 타입/의존성 계약 정리
+3. base data read-model 분리
+4. review/comment/notification domain 분리
+5. my/community/admin service boundary 정리
+6. routing runtime과 composition root 정리
+7. 문서/릴리즈/검증 근거 연결
 
-### 결과
+## 완료 기준
 
-- 대규모 구조 부채는 대부분 제거됨
-- 기능 개발을 막는 수준의 혼합 책임 파일은 정리됨
-- 릴리즈 `1.2.4` 기준으로 유지보수 가능성이 크게 개선됨
+- 모든 서브 이슈가 근거와 함께 닫힘
+- `refactor -> main` PR 머지
+- Worker route, service/use-case, repository/adapter, mapper 책임 분리
+- Supabase REST 호출 경계 정리
+- Kakao/Naver OAuth 성공 경로 유지
+- API path/response shape 유지
+- 사용자-facing copy 유지
+- CI, CodeQL, UTF-8, typecheck, unit test 통과
 
-## 2. 현재 유지 원칙
+## 관련 문서
 
-상태: ACTIVE  
-우선순위: 높음  
-성격: 구조 품질 유지
-
-### 유지 기준
-
-- public behavior는 유지
-- 사용자 노출 문구는 기능상 필요가 없으면 변경하지 않음
-- façade 또는 compatibility layer는 실제 호환 가치가 있을 때만 유지
-- 새 helper/module은 실제 결합도 감소가 있을 때만 추가
-- 작은 UI 파일 무조건 분할은 지양
-
-### 검증 기준
-
-- `lint`
-- `typecheck`
-- `build`
-- `test`
-- UTF-8 integrity check
-- `main` 배포 및 smoke 확인
-
-## 3. 남은 후속 과제
-
-상태: OPEN  
-우선순위: 중간  
-성격: 유지 단계의 후속 점검
-
-### 3.1 결합도 점검
-
-- 상위 coordinator와 orchestration 훅이 다시 비대해지는지 점검
-- façade가 실제 값 없이 file hop만 추가하는지 점검
-- 운영 스크립트와 공공데이터 경로가 다시 혼합 책임으로 돌아가는지 점검
-
-### 3.2 계약 경계 점검
-
-- DTO / ORM / serializer / response contract 경계 유지
-- provider, admin, event, notification 같은 운영성 높은 경로의 인터페이스 안정성 유지
-
-### 3.3 운영 문서 동기화
-
-- 위키와 repo 문서가 실제 배포/운영 구조와 계속 일치하는지 점검
-- release note 이후 변경이 문서에 누락되지 않도록 관리
-
-## 4. 운영 콘솔 방향
-
-상태: UNDECIDED  
-우선순위: 높음  
-성격: 다음 기능 설계
-
-### 현재 판단
-
-- 기존 앱 안의 형식적인 admin은 실사용성이 낮음
-- Retool 기반 접근은 실패
-- 운영자가 실제로 장소, 이미지, 공공데이터, 노출 상태를 관리할 수 있는 콘솔이 필요함
-
-### 검토 중인 방향
-
-1. 기존 앱 내부의 숨김 운영 콘솔
-2. 별도 운영 도메인 예: `ops.daejeon.jamissue.com`
-
-### 현재 결론
-
-- 최종 방향은 아직 미정
-- 다만 일반 사용자에게 운영 화면이 보이지 않아야 한다는 원칙은 확정
-- 어떤 방식을 택하더라도 서버 권한 체크가 1차 보안이어야 함
-
-### 선결 조건
-
-- 운영자 권한 모델 확정
-- admin 전용 API 가드 방식 확정
-- 일반 사용자에게는 UI/route/번들이 노출되지 않는 구조 검토
-
-## 5. 다음 단계
-
-상태: READY  
-우선순위: 높음  
-성격: 기능 개발 준비
-
-### 권장 순서
-
-1. 운영 콘솔 방향 확정
-2. 권한 모델 설계
-3. 운영 기능 MVP 정의
-4. 기능 개발 시작
-
-### 참고
-
-- 지금은 비동기 대공사보다 기능 추가가 더 우선순위가 높음
-- 구조 리팩토링은 기능 개발 중 필요한 범위에서만 후속 유지보수로 이어가는 것이 적절함
-
-## 현재 결론
-
-JamIssue는 리팩토링을 통해 기능 개발을 다시 밀 수 있는 구조로 정리되었습니다.  
-앞으로의 초점은 “더 많이 쪼개는 것”이 아니라, 필요한 기능을 안정적으로 추가하면서 현재 구조 품질을 유지하는 데 있습니다.
+- [Refactor Agent Handoff](Refactor-Agent-Handoff)
+- [Agent Plan Template](Agent-Plan-Template)
+- [GitHub 라벨 컨벤션](GitHub-Label-Convention)

@@ -1,134 +1,85 @@
-# GitHub Label Convention
+# GitHub 라벨 컨벤션
 
-## Decision
+## 결정
 
-JamIssue uses a small, prefix-based label convention for issues and pull
-requests. GitHub's default labels remain available, but new project-management
-labels must belong to one of the approved axes below.
+JamIssue는 이슈와 PR을 `type:*`, `area:*`, `priority:*`, `status:*`, `topic:*`, `quality:*` 축으로 분류합니다.
 
-This convention exists to keep parent issues, sub-issues, PRs, and completion
-evidence searchable without inventing labels per task.
+GitHub 기본 라벨은 유지할 수 있지만, 계획된 작업과 리팩터링 작업은 prefix 기반 라벨을 우선 사용합니다.
 
-## Basis
+## 사용하는 이유
 
-- GitHub labels are intended to categorize issues, pull requests, and
-  discussions, and GitHub provides default labels such as `bug`,
-  `documentation`, and `enhancement` as a standard workflow starting point.
-- GitHub's label API treats labels as repository-level metadata that can be
-  reused across issues and pull requests.
-- Large development organizations commonly separate labels by purpose, such as
-  type, priority, status, feature area, and specialization.
+- 부모 이슈, 서브 이슈, PR, 릴리즈 노트를 같은 기준으로 추적하기 위해서입니다.
+- 작업 성격과 코드 영역, 우선순위를 한눈에 구분하기 위해서입니다.
+- 에이전트나 다른 모델이 임의 라벨을 만들지 못하게 하기 위해서입니다.
 
-References:
+## 승인된 라벨 축
 
-- https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels
-- https://docs.github.com/en/rest/issues/labels
-- https://docs.gitlab.com/development/labels/
-
-## Approved Axes
-
-| Axis | Format | Purpose | Rule |
+| 축 | 형식 | 목적 | 규칙 |
 | --- | --- | --- | --- |
-| Type | `type:*` | Work kind | Required, exactly one |
-| Area | `area:*` | Code or product area | Required, one or more |
-| Priority | `priority:*` | Scheduling urgency | Required, exactly one for planned work |
-| Status | `status:*` | Workflow state | Optional, at most one active status |
-| Topic | `topic:*` | Cross-cutting concern | Optional, one or more |
-| Quality | `quality:*` | Quality principle or gate | Optional, one or more |
+| Type | `type:*` | 작업 성격 | 필수, 하나만 사용 |
+| Area | `area:*` | 코드/제품 영역 | 필수, 하나 이상 사용 |
+| Priority | `priority:*` | 우선순위 | 계획 작업에는 필수 |
+| Status | `status:*` | 현재 상태 | 선택, 동시에 하나만 활성 |
+| Topic | `topic:*` | 횡단 관심사 | 선택 |
+| Quality | `quality:*` | 품질 기준 | 선택 |
 
-## Type Labels
+## Type 라벨
 
-Use `type:*` for the nature of the work.
-
-| Label | Use when |
+| 라벨 | 사용 기준 |
 | --- | --- |
-| `type:bug` | Fixing unintended behavior |
-| `type:feature` | Adding user-visible capability |
-| `type:refactor` | Changing structure without behavior change |
-| `type:docs` | Changing documentation only |
-| `type:test` | Adding or correcting tests |
-| `type:chore` | Maintenance that is not product behavior |
-| `type:security` | Security hardening or vulnerability response |
+| `type:bug` | 의도하지 않은 동작 수정 |
+| `type:feature` | 사용자에게 보이는 기능 추가 |
+| `type:refactor` | 동작 변경 없는 구조 개선 |
+| `type:docs` | 문서 변경 |
+| `type:test` | 테스트 추가 또는 수정 |
+| `type:chore` | 유지보수성 작업 |
+| `type:security` | 보안 수정 또는 보안 강화 |
 
-GitHub default labels may still exist, but new planned work should prefer the
-`type:*` form so filtering remains consistent.
+## Area 라벨
 
-## Area Labels
-
-Use `area:*` for ownership or implementation location.
-
-| Label | Use when |
+| 라벨 | 사용 기준 |
 | --- | --- |
-| `area:worker-backend` | Cloudflare Worker API, BFF, routing, auth, Supabase REST integration |
-| `area:fastapi-backend` | FastAPI fallback/local backend |
-| `area:frontend` | React UI, hooks, coordinator, client services |
-| `area:ci` | GitHub Actions, test gates, deployment workflows |
-| `area:docs` | README, docs, wiki, runbooks, release notes |
-| `area:data` | Seed data, public event import, storage, data quality |
+| `area:worker-backend` | Cloudflare Worker API, BFF, 라우팅, 인증, Supabase REST 연동 |
+| `area:fastapi-backend` | FastAPI local/fallback backend |
+| `area:frontend` | React UI, hook, coordinator, client service |
+| `area:ci` | GitHub Actions, 품질 게이트, 배포 워크플로우 |
+| `area:docs` | README, wiki, runbook, release note |
+| `area:data` | seed, public event import, storage, 데이터 품질 |
 
-## Priority Labels
+## Priority 라벨
 
-Use one priority label for planned work.
-
-| Label | Meaning |
+| 라벨 | 의미 |
 | --- | --- |
-| `priority:critical` | Production-breaking or security-blocking |
-| `priority:high` | Required for the current milestone or refactor gate |
-| `priority:medium` | Important but not blocking current release |
-| `priority:low` | Nice-to-have or backlog cleanup |
+| `priority:critical` | 운영 장애 또는 보안 차단 |
+| `priority:high` | 현재 마일스톤이나 리팩터 게이트에 필요 |
+| `priority:medium` | 중요하지만 현재 릴리즈 차단은 아님 |
+| `priority:low` | 백로그 또는 선택 작업 |
 
-## Status Labels
+## Status 라벨
 
-Use status labels only when the issue state is not obvious from open/closed.
-
-| Label | Meaning |
+| 라벨 | 의미 |
 | --- | --- |
-| `status:needs-triage` | Needs scope, owner, or completion criteria |
-| `status:ready` | Ready to implement |
-| `status:in-progress` | Actively being worked |
-| `status:blocked` | Waiting on dependency or decision |
-| `status:needs-verification` | Implemented, but evidence is not complete |
+| `status:needs-triage` | 범위, 담당, 완료 기준이 필요 |
+| `status:ready` | 구현 가능 |
+| `status:in-progress` | 작업 중 |
+| `status:blocked` | 결정 또는 선행 작업 대기 |
+| `status:needs-verification` | 구현 후 증거 검증 대기 |
 
-## Topic And Quality Labels
+## Topic / Quality 라벨
 
-Use topic and quality labels for cross-cutting concerns, not for ownership.
-
-| Label | Use when |
+| 라벨 | 사용 기준 |
 | --- | --- |
-| `topic:architecture` | Responsibility boundaries, dependency flow, module shape |
-| `topic:oauth` | Kakao/Naver login and session flow |
-| `topic:deployment` | Cloudflare/GitHub Actions deployment behavior |
-| `topic:security` | Auth, permission, token, or secret handling |
-| `quality:solid` | SOLID principle hardening |
-| `quality:codeql` | CodeQL/security-quality findings |
-| `quality:utf8` | Encoding integrity gate |
+| `topic:architecture` | 책임 경계, 의존성 흐름, 모듈 구조 |
+| `topic:oauth` | Kakao/Naver 로그인과 세션 흐름 |
+| `topic:deployment` | Cloudflare/GitHub Actions 배포 |
+| `topic:security` | 인증, 권한, 토큰, secret |
+| `quality:solid` | SOLID 원칙 강화 |
+| `quality:codeql` | CodeQL 또는 security-quality finding |
+| `quality:utf8` | 인코딩 무결성 |
 
-## Parent Issue And Sub-Issue Rule
+## 리팩터 이슈 라벨
 
-For planned refactoring, create labels before implementation.
-
-Parent issue:
-
-- Must include `type:refactor`, at least one `area:*`, one `priority:*`, and
-  any relevant `topic:*` or `quality:*`.
-- Must list sub-issues as checkboxes.
-- Must define completion evidence before work starts.
-
-Sub-issue:
-
-- Must link back to the parent issue.
-- Must keep the same core labels as the parent unless its area differs.
-- Must include a checklist and explicit completion evidence.
-
-PR:
-
-- Must reference the sub-issue it closes.
-- Must include test evidence and CI/security-quality evidence.
-- Must not introduce new labels unless the label fits an approved axis.
-
-## Current Refactor Labels
-
-The active refactor issue labels are:
+Worker-first SOLID 리팩터 부모/서브 이슈는 아래 라벨을 사용합니다.
 
 - `type:refactor`
 - `area:worker-backend`
@@ -136,5 +87,4 @@ The active refactor issue labels are:
 - `topic:architecture`
 - `quality:solid`
 
-Do not delete and recreate labels already attached to issues. Rename labels so
-existing issue assignments are preserved.
+기존 이슈에 붙은 라벨은 삭제 후 재생성하지 않습니다. 이름 변경이 필요하면 GitHub label rename으로 연결을 보존합니다.

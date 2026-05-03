@@ -1,68 +1,61 @@
 # JamIssue Wiki
 
-## Agent Handoff And Planning
-- [Agent Plan Template](Agent-Plan-Template)
-- [Refactor Agent Handoff](Refactor-Agent-Handoff)
-- [GitHub Label Convention](GitHub-Label-Convention)
-
-JamIssue 운영 및 개발 문서를 한 곳에서 찾을 수 있도록 정리한 위키입니다.
+JamIssue 운영, 개발, 설계, 리팩터링 인수인계를 한곳에서 찾기 위한 위키입니다.
 
 ## 서비스 개요
-- 서비스: JamIssue
-- 운영 웹: `https://daejeon.jamissue.com`
-- 운영 API: `https://api.daejeon.jamissue.com`
-- 배포 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 
-## 빠른 링크
-- [Development Guide](Development-Guide)
-- [Dodecagon Dev Framework](Dodecagon-Dev-Framework)
-- [Architecture Overview](Architecture-Overview)
-- [API Compatibility Policy](API-Compatibility-Policy)
-- [PRD Compliance](PRD-Compliance)
-- [Screen Spec](Screen-Spec)
-- [Deploy Runbook](Deploy-Runbook)
-- [Data Operations](Data-Operations)
-- [Auth and Identity](Auth-and-Identity)
-- [Community Routes](Community-Routes)
-- [Notification SSE Architecture](Notification-SSE-Architecture)
-- [Code Flow Diagrams](Code-Flow-Diagrams)
-- [Refactor Roadmap](Refactor-Roadmap)
-- [Troubleshooting](Troubleshooting)
+- 서비스명: JamIssue
+- 운영 웹: [https://daejeon.jamissue.com](https://daejeon.jamissue.com)
+- 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
+- 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
+- 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
 
-## 문서 기준
-### 제품 기준 문서
-- `prd-compliance.md`
-- `screen-spec.md`
-- `community-routes.md`
+## 먼저 읽을 문서
 
-### 배포 및 운영 문서
-- `growgardens-deploy-runbook.md`
-- `data-operations-runbook.md`
+1. [개발 가이드](Development-Guide)
+2. [배포 런북](Deploy-Runbook)
+3. [데이터 운영](Data-Operations)
+4. [아키텍처 개요](Architecture-Overview)
+5. [API 호환성 정책](API-Compatibility-Policy)
+6. [리팩터 로드맵](Refactor-Roadmap)
 
-### 세부 설계 문서
-- `notification-sse-architecture.md`
-- `account-identity-schema.md`
-- `code-flow-diagrams.md`
-- `operations-refactor-roadmap.md`
+## 에이전트 작업 기준
 
-## 운영 요약
-- 기본 브랜치: `main`
-- 실제 운영 배포: Cloudflare Pages + Cloudflare Worker
-- 인증: 네이버, 카카오
-- 데이터 저장: Supabase
-- 문서-only 변경은 `[skip ci]` 운영을 사용
+에이전트에게 작업을 위임하거나 세션이 끊긴 뒤 이어서 작업할 때는 아래 문서를 먼저 읽습니다.
 
-## 위키 사용 방식
-- 운영 절차가 궁금하면 [Deploy Runbook](Deploy-Runbook)과 [Data Operations](Data-Operations)을 먼저 봅니다.
-- 제품 구현 현황은 [PRD Compliance](PRD-Compliance)에서 확인합니다.
-- 계정/로그인/탈퇴 규칙은 [Auth and Identity](Auth-and-Identity)를 기준으로 봅니다.
-- 실시간 알림 흐름은 [Notification SSE Architecture](Notification-SSE-Architecture)에서 확인합니다.
+- [Agent Plan Template](Agent-Plan-Template)
+- [Refactor Agent Handoff](Refactor-Agent-Handoff)
+- [GitHub 라벨 컨벤션](GitHub-Label-Convention)
 
-## 추천 읽기 순서
-1. [Development Guide](Development-Guide)
-2. [Dodecagon Dev Framework](Dodecagon-Dev-Framework)
-3. [Architecture Overview](Architecture-Overview)
-4. [PRD Compliance](PRD-Compliance)
-5. [Deploy Runbook](Deploy-Runbook)
-6. [Data Operations](Data-Operations)
-7. [Troubleshooting](Troubleshooting)
+Agent 문서는 토큰 효율과 주입 안정성을 위해 영어를 유지합니다. 그 외 운영/제품/설계 문서는 사람이 읽는 기준이므로 한글을 기본으로 합니다.
+
+## 제품 기준 문서
+
+- [도데카곤 개발 프레임워크](Dodecagon-Dev-Framework)
+- [PRD 구현 현황](PRD-Compliance)
+- [화면 명세](Screen-Spec)
+- [커뮤니티 경로](Community-Routes)
+
+## 배포와 운영 문서
+
+- [배포 런북](Deploy-Runbook)
+- [데이터 운영](Data-Operations)
+- [트러블슈팅](Troubleshooting)
+
+## 세부 설계 문서
+
+- [아키텍처 개요](Architecture-Overview)
+- [API 호환성 정책](API-Compatibility-Policy)
+- [인증과 계정](Auth-and-Identity)
+- [알림 SSE 구조](Notification-SSE-Architecture)
+- [코드 흐름 다이어그램](Code-Flow-Diagrams)
+- [리팩터 로드맵](Refactor-Roadmap)
+
+## Wiki-safe 작성 규칙
+
+- 문서 링크는 예를 들어 [개발 가이드](Development-Guide)처럼 클릭 가능한 Wiki 링크를 사용합니다.
+- 문서명을 백틱으로 감싸서 접근 불가능하게 만들지 않습니다.
+- md 확장자 파일명 대신 GitHub Wiki 페이지 slug를 링크합니다.
+- 사람용 문서는 한글을 기본으로 작성합니다.
+- Agent 주입용 문서만 영어를 허용합니다.
+- Mermaid 노드에는 따옴표를 사용해 GitHub 렌더링 실패를 줄입니다.
