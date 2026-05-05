@@ -1,4 +1,5 @@
 - [홈](Home)
+- [릴리즈 노트](Release-Notes)
 - 운영/개발 기준
   - [개발 가이드](Development-Guide)
   - [배포 런북](Deploy-Runbook)
@@ -19,4 +20,4 @@
 - 에이전트 인수인계
   - [Agent Plan Template](Agent-Plan-Template)
   - [Refactor Agent Handoff](Refactor-Agent-Handoff)
-  - [GitHub 라벨 컨벤션](GitHub-Label-Convention)
+  - [GitHub Label Convention](GitHub-Label-Convention)
