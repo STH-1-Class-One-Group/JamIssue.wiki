@@ -44,7 +44,7 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 ## 완료 기준
 
 - 모든 서브 이슈가 근거와 함께 닫힘
-- `refactor -> main` PR 머지
+- `worker-backend-solid-hardening -> main` PR 머지
 - Worker route, service/use-case, repository/adapter, mapper 책임 분리
 - Supabase REST 호출 경계 정리
 - Kakao/Naver OAuth 성공 경로 유지

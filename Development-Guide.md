@@ -39,9 +39,32 @@ python -m pytest tests
 ## 브랜치와 PR
 
 - 운영 기준 브랜치: `main`
-- 현재 리팩터 작업 브랜치: `refactor`
+- 현재 리팩터 작업 브랜치: `worker-backend-solid-hardening`
 - `main` 직접 커밋은 금지합니다.
 - PR은 관련 이슈를 명시하고, 체크리스트와 검증 결과를 포함해야 합니다.
+
+브랜치 이름은 작성자/도구 접두사보다 목적을 우선합니다.
+
+권장 형식:
+
+```text
+<area>-<purpose>
+```
+
+예시:
+
+- `worker-backend-solid-hardening`
+- `wiki-navigation-and-handoff-docs`
+- `notification-overlay-z-index-fix`
+- `oauth-session-secret-guard`
+- `api-compatibility-contract-tests`
+
+금지:
+
+- `codex/`
+- `copilot/`
+- 개인명 prefix
+- `refactor`, `fix`, `docs`, `cleanup`처럼 너무 넓은 이름
 
 ## GitHub 작업 방식
 
