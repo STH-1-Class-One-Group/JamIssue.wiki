@@ -44,9 +44,9 @@ Required context:
 
 - Operating path:
 - Primary backend/frontend/module:
-- Current branch:
 - Parent issue:
 - Relevant sub-issues:
+- Work branch:
 - Recent known failures:
 
 ## 4. Problem Statement
@@ -63,7 +63,9 @@ Required context:
 
 | Decision | Rule |
 | --- | --- |
-| Branch | `<branch>` |
+| Parent issue | <planning / tracking / completion evidence only> |
+| Sub-issue | <implementation owner> |
+| Work branch | `<area>-<purpose>` without issue number |
 | API contract | <unchanged / changed intentionally> |
 | DB schema | <unchanged / migration required> |
 | User-facing copy | <unchanged unless explicitly scoped> |
@@ -103,6 +105,10 @@ Sub-issues:
 Rule:
 
 - Do not implement work that does not map to a sub-issue.
+- Create one purpose-first branch per sub-issue from the latest `main`.
+- Do not include issue numbers in branch names. Link the issue through the PR
+  body with `Closes #<sub-issue>`.
+- Do not use one parent/Epic branch for unrelated refactor categories.
 - Do not close a checklist item without evidence.
 
 ## 9. Implementation Order
@@ -141,7 +147,7 @@ The work is complete only when these are recorded:
 
 Before implementation, the agent must confirm:
 
-- [ ] I am on the correct branch.
+- [ ] I am on the correct sub-issue branch.
 - [ ] I have read the relevant repository instructions.
 - [ ] I know the parent issue and sub-issue.
 - [ ] I know what must not change.
@@ -157,6 +163,7 @@ Before implementation, the agent must confirm:
 | Lock decisions explicitly | Prevents another model from reopening settled architecture choices. |
 | Include non-goals | Prevents scope creep and accidental behavior changes. |
 | Require issue hierarchy | Keeps work traceable across parent issue, sub-issue, PR, and release note. |
+| Require sub-issue branches | Prevents unrelated refactors from being mixed into one broad Epic branch. |
 | Require evidence | Prevents "looks done" from replacing tested completion. |
 | Include known failure modes | Prevents repeated mistakes such as UI GitHub login or Markdown escaping damage. |
 
@@ -169,6 +176,7 @@ A plan is not implementation-ready if any answer is missing:
 - What has already been decided?
 - What must not change?
 - Which parent issue and sub-issue owns the work?
+- Which number-free purpose branch owns the implementation?
 - What commands and checks prove completion?
 - What exact evidence must be attached before closing the issue?
 

@@ -39,11 +39,12 @@ python -m pytest tests
 ## 브랜치와 PR
 
 - 운영 기준 브랜치: `main`
-- 현재 리팩터 작업 브랜치: `worker-backend-solid-hardening`
 - `main` 직접 커밋은 금지합니다.
 - PR은 관련 이슈를 명시하고, 체크리스트와 검증 결과를 포함해야 합니다.
 
-브랜치 이름은 작성자/도구 접두사보다 목적을 우선합니다.
+부모 이슈는 작업 전체의 목적, 범위, 완료 기준을 관리합니다. 실제 구현은 서브 이슈별 브랜치에서 진행합니다.
+
+브랜치 이름은 이슈 번호나 작성자/도구 접두사보다 목적을 우선합니다.
 
 권장 형식:
 
@@ -53,7 +54,13 @@ python -m pytest tests
 
 예시:
 
-- `worker-backend-solid-hardening`
+- `worker-baseline-refactor-gate`
+- `worker-contract-boundaries`
+- `worker-base-data-read-model`
+- `worker-review-domain-service`
+- `worker-account-community-admin-boundaries`
+- `worker-routing-runtime-cleanup`
+- `worker-docs-release-traceability`
 - `wiki-navigation-and-handoff-docs`
 - `notification-overlay-z-index-fix`
 - `oauth-session-secret-guard`
@@ -64,7 +71,10 @@ python -m pytest tests
 - `codex/`
 - `copilot/`
 - 개인명 prefix
+- 이슈 번호 prefix
 - `refactor`, `fix`, `docs`, `cleanup`처럼 너무 넓은 이름
+
+이슈 번호는 브랜치명에 넣지 않고 PR 본문의 `Closes #서브이슈번호`, 부모 이슈 체크리스트, merge SHA, 릴리즈 근거로 연결합니다.
 
 ## GitHub 작업 방식
 

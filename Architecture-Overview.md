@@ -64,15 +64,15 @@ flowchart TD
 | 패턴 | 적용 위치 | 설명 |
 | --- | --- | --- |
 | BFF | Worker API | 화면과 앱이 쓰기 좋은 응답을 조립 |
-| Front Controller | Worker routing | route dispatch를 중앙화 |
+| Front Controller | `runtime/routing.ts` | route dispatch를 중앙화 |
 | Composition Root | Worker index | 서비스 의존성 조립 |
-| Repository | FastAPI, Worker 개선 목표 | 데이터 접근 책임 분리 |
-| Mapper / DTO Assembler | base data, API response | row를 클라이언트 DTO로 변환 |
+| Repository | Worker domain repositories, FastAPI | 데이터 접근 책임 분리 |
+| Mapper / DTO Assembler | base data, review, my/community | row를 클라이언트 DTO로 변환 |
 | Coordinator | React hooks | 화면 상태와 action 조합 |
 
-## 현재 리팩터 목표
+## 현재 Worker 내부 구조
 
-Worker 내부를 다음 구조에 가깝게 정리합니다.
+Worker 내부는 다음 구조에 가깝게 정리되어 있습니다.
 
 ```text
 request
@@ -168,13 +168,13 @@ request
 
 ## SOLID 상세 평가
 
-| 원칙 | 현재 판단 | 개선 방향 |
+| 원칙 | 현재 판단 | 근거 |
 | --- | --- | --- |
-| SRP | FastAPI는 양호, Worker 일부 혼합 | route/service/repository/mapper 분리 |
-| OCP | provider/route 추가는 가능하나 수정 범위 넓음 | route registry와 mapper 추가 중심으로 변경 |
-| LSP | 명확한 interface가 부족한 곳 있음 | runtime contract와 adapter contract 추가 |
-| ISP | frontend props 분리는 양호, Worker dependency는 넓음 | handler별 필요한 dependency만 노출 |
-| DIP | index composition은 좋지만 service가 Supabase 세부에 닿음 | repository/adapter contract 도입 |
+| SRP | 우수 | route dispatch, route registry, proxy, read-model, domain repository가 분리됨 |
+| OCP | 양호~우수 | route 추가는 registry 중심, read-model/domain 변경은 mapper/repository 추가 중심 |
+| LSP | 양호 | `RouteRuntime`, `WorkerEnv`, row/request 타입으로 runtime contract가 명시됨 |
+| ISP | 양호 | frontend props와 Worker runtime/service dependency가 이전보다 좁아짐 |
+| DIP | 양호~우수 | Worker service가 Supabase REST 직접 호출 대신 domain repository를 통하도록 개선됨 |
 
 ## 앱 전환 관점
 

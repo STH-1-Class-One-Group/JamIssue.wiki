@@ -27,6 +27,18 @@ flowchart LR
 - 문서-only 변경은 `[skip ci]`를 사용할 수 있습니다.
 - 문서-only 변경에서 Pages/Worker 배포가 돌면 워크플로우 조건을 점검합니다.
 - Cloudflare 대시보드의 최근 배포 시간과 GitHub Actions 표시가 항상 같은 의미는 아닙니다.
+- 운영 백엔드는 Worker-first입니다. FastAPI는 로컬 검증과 레거시 origin fallback 성격으로 유지합니다.
+
+## Worker 책임 경계
+
+| 계층 | 책임 |
+| --- | --- |
+| `index.ts` | composition root, fetch error boundary |
+| `runtime/routing.ts` | preflight, exact/pattern dispatch, fallback handoff |
+| `runtime/route-registry.ts` | route 목록과 handler 연결 |
+| `runtime/proxy.ts` | FastAPI legacy origin fallback proxy |
+| `runtime/base-data-*` | bootstrap/map-bootstrap read-model 조회, mapping, assembling |
+| `services/*-domain/repository.ts` | Supabase REST persistence boundary |
 
 ## Worker 환경 변수
 
@@ -64,6 +76,16 @@ Naver/Kakao 개발자 콘솔에는 운영 API callback 주소를 등록합니다
 - `GET /api/bootstrap`
 - 로그인 진입과 callback 실패/성공 경로
 - protected smoke 또는 수동 인증 smoke
+
+Worker 구조 변경 PR에서 추가 확인:
+
+- route registry 테스트
+- response shape 회귀 테스트
+- OAuth state mismatch 테스트
+- missing session secret 테스트
+- public import token 테스트
+- UTF-8 integrity check
+- tracked Worker `.ts` one-line blob 방지 검사
 
 ## 관련 문서
 

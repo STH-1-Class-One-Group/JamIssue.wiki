@@ -63,8 +63,9 @@ These decisions are fixed unless the repository owner explicitly changes them.
 
 | Decision | Rule |
 | --- | --- |
-| Work branch | All implementation happens on `worker-backend-solid-hardening`. Do not work directly on `main`. |
-| Branch naming | Use purpose-first names such as `<area>-<purpose>`. Do not use tool or author prefixes such as `codex/`. |
+| Work branch | Create one purpose-first branch per sub-issue from the latest `main`. Do not work directly on `main`. |
+| Branch naming | Use purpose-first names such as `<area>-<purpose>`. Do not use tool or author prefixes such as `codex/`, `copilot/`, or personal-name prefixes. |
+| Issue numbers in branch names | Do not include issue numbers in branch names. Link issues through PR bodies and checklists. |
 | Issue structure | Parent issue -> sub-issue -> checklist -> completion evidence is mandatory. |
 | Parent issue | #199 `Epic: Worker-first backend SOLID hardening` |
 | Sub-issues | #200 through #206 |
@@ -90,8 +91,39 @@ These decisions are fixed unless the repository owner explicitly changes them.
 | #205 | Sub-issue | Clean up routing runtime and composition root responsibilities. |
 | #206 | Sub-issue | Document final architecture, release traceability, and evidence. |
 
+## Current Completion State
+
+| Issue | Status | PR | Main merge SHA |
+| --- | --- | --- | --- |
+| #200 | Done | #224 | `64bd982e1ca8880d81ff3e9608a77ab8f9ce06c3` |
+| #201 | Done | #225 | `4583b15985f832790e3399306f7ba2f7f4ac24a3` |
+| #202 | Done | #226 | `cdf774a4ec1ea39f332e9c8a3f0fe085c05e5bcc` |
+| #203 | Done | #227 | `93d13f7ab58908727c291028486bd6b7159a26e7` |
+| #204 | Done | #228 | `21dd8d58ac51ea3a980018e68261e493a47d7264` |
+| #205 | Done | #229 | `3da0fdd7bf9aafadd0aeaa5300169ddab7036fd3` |
+| #206 | In progress | #230 | Record after merge |
+
+The next agent should not reopen #200 through #205 unless a regression is found.
+New backend work after #206 needs a new parent issue or a clearly scoped child issue.
+
 Before implementing a task, identify the sub-issue it belongs to. If it does not
 fit one of the sub-issues, stop and create or request a new sub-issue first.
+
+Use these number-free branch names for the current refactor set:
+
+| Issue | Branch |
+| --- | --- |
+| #200 | `worker-baseline-refactor-gate` |
+| #201 | `worker-contract-boundaries` |
+| #202 | `worker-base-data-read-model` |
+| #203 | `worker-review-domain-service` |
+| #204 | `worker-account-community-admin-boundaries` |
+| #205 | `worker-routing-runtime-cleanup` |
+| #206 | `worker-docs-release-traceability` |
+
+The older `worker-backend-solid-hardening` branch is not the required
+implementation branch for every refactor category. Do not continue unrelated
+sub-issues on one broad Epic branch.
 
 ## Label Convention
 
@@ -159,7 +191,8 @@ Do not make these changes during the refactor:
 - Do not replace the known-working Kakao/Naver REST OAuth flow.
 - Do not introduce UI-based GitHub login or account selection flows.
 - Do not close checkboxes without evidence.
-- Do not merge to `main` before the parent issue evidence is complete.
+- Do not close the parent issue before all sub-issue PRs and evidence are
+  recorded.
 
 If a task requires one of those changes, stop and ask for an explicit new issue
 or scope change.
@@ -241,7 +274,7 @@ explicit linked evidence.
 The parent refactor is complete only when all of the following are true:
 
 - #200 through #206 are closed with evidence.
-- `worker-backend-solid-hardening -> main` PR is merged.
+- Each sub-issue PR is merged to `main` or explicitly recorded as superseded.
 - Worker route, use case/service, repository/adapter, and mapper responsibilities are visibly separated.
 - Supabase REST calls are isolated behind repository/adapter-style boundaries where practical.
 - `any` usage is removed or intentionally contained at external boundaries.
@@ -255,7 +288,7 @@ The parent refactor is complete only when all of the following are true:
 
 Before starting work, an agent must confirm:
 
-- [ ] I am on the `worker-backend-solid-hardening` branch.
+- [ ] I am on the number-free purpose branch for the sub-issue.
 - [ ] I know which sub-issue I am working on.
 - [ ] I have read `AGENTS.md`.
 - [ ] I have read [GitHub Label Convention](GitHub-Label-Convention).

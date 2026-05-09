@@ -4,16 +4,16 @@
 
 JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장기적으로 안전하게 유지할 수 있는 구조가 필요합니다.
 
-현재 구조는 Worker-first BFF + 모듈형 모놀리식입니다. 큰 방향은 맞지만 Worker 내부 일부 책임이 아직 섞여 있어 SOLID “우수” 수준이라고 단정하기에는 부족합니다.
+현재 구조는 Worker-first BFF + 모듈형 모놀리식입니다. #200~#205를 통해 Worker 내부 책임 경계는 route, service/use-case, repository/adapter, mapper/assembler 기준으로 분리됐고, #206에서 문서와 릴리즈 추적성을 마무리합니다.
 
 ## 해결하려는 문제
 
 | 문제 | 영향 |
 | --- | --- |
-| Worker service 내부 책임 혼합 | 리뷰와 테스트가 어려워짐 |
-| Supabase REST 직접 호출 분산 | 의존성 경계가 약해짐 |
-| 느슨한 타입 | API 호환성과 권한 안정성 검증이 어려워짐 |
-| 완료 근거 없는 작업 진행 | 다른 agent가 맥락 없이 이어받기 어려움 |
+| Worker service 내부 책임 혼합 | #202~#205에서 route, read-model, review, my/community/admin 경계 분리 |
+| Supabase REST 직접 호출 분산 | #203~#204에서 domain repository로 제한 |
+| 느슨한 타입 | #201에서 Worker runtime contract 확장 |
+| 완료 근거 없는 작업 진행 | #200~#206 parent/sub-issue/PR/SHA/CI 추적 방식으로 고정 |
 
 ## 현재 리팩터 Epic
 
@@ -23,13 +23,31 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 
 서브 이슈:
 
-- [#200 Baseline audit and refactor gate](https://github.com/STH-1-Class-One-Group/JamIssue/issues/200)
-- [#201 Worker contracts and dependency boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/201)
-- [#202 Base data read-model split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/202)
-- [#203 Review domain service split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/203)
-- [#204 My/community/admin service boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/204)
-- [#205 Routing runtime cleanup](https://github.com/STH-1-Class-One-Group/JamIssue/issues/205)
-- [#206 Docs and release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206)
+| 이슈 | 상태 | PR | Main merge SHA |
+| --- | --- | --- | --- |
+| [#200 Baseline audit and refactor gate](https://github.com/STH-1-Class-One-Group/JamIssue/issues/200) | 완료 | [#224](https://github.com/STH-1-Class-One-Group/JamIssue/pull/224) | `64bd982e1ca8880d81ff3e9608a77ab8f9ce06c3` |
+| [#201 Worker contracts and dependency boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/201) | 완료 | [#225](https://github.com/STH-1-Class-One-Group/JamIssue/pull/225) | `4583b15985f832790e3399306f7ba2f7f4ac24a3` |
+| [#202 Base data read-model split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/202) | 완료 | [#226](https://github.com/STH-1-Class-One-Group/JamIssue/pull/226) | `cdf774a4ec1ea39f332e9c8a3f0fe085c05e5bcc` |
+| [#203 Review domain service split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/203) | 완료 | [#227](https://github.com/STH-1-Class-One-Group/JamIssue/pull/227) | `93d13f7ab58908727c291028486bd6b7159a26e7` |
+| [#204 My/community/admin service boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/204) | 완료 | [#228](https://github.com/STH-1-Class-One-Group/JamIssue/pull/228) | `21dd8d58ac51ea3a980018e68261e493a47d7264` |
+| [#205 Routing runtime cleanup](https://github.com/STH-1-Class-One-Group/JamIssue/issues/205) | 완료 | [#229](https://github.com/STH-1-Class-One-Group/JamIssue/pull/229) | `3da0fdd7bf9aafadd0aeaa5300169ddab7036fd3` |
+| [#206 Docs and release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206) | 진행 중 | [#230](https://github.com/STH-1-Class-One-Group/JamIssue/pull/230) | merge 후 #206에 기록 |
+
+## 브랜치 규칙
+
+부모 이슈는 구현 브랜치가 아닙니다. 각 서브 이슈는 `main` 최신 기준에서 별도 목적형 브랜치를 만듭니다.
+
+| 이슈 | 브랜치 |
+| --- | --- |
+| #200 | `worker-baseline-refactor-gate` |
+| #201 | `worker-contract-boundaries` |
+| #202 | `worker-base-data-read-model` |
+| #203 | `worker-review-domain-service` |
+| #204 | `worker-account-community-admin-boundaries` |
+| #205 | `worker-routing-runtime-cleanup` |
+| #206 | `worker-docs-release-traceability` |
+
+브랜치명에는 이슈 번호를 넣지 않습니다. 이슈 연결은 PR 본문의 `Closes #서브이슈번호`, 부모 이슈 체크리스트, merge SHA, 릴리즈 근거로 남깁니다.
 
 ## 작업 순서
 
@@ -43,14 +61,15 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 
 ## 완료 기준
 
-- 모든 서브 이슈가 근거와 함께 닫힘
-- `worker-backend-solid-hardening -> main` PR 머지
-- Worker route, service/use-case, repository/adapter, mapper 책임 분리
-- Supabase REST 호출 경계 정리
-- Kakao/Naver OAuth 성공 경로 유지
-- API path/response shape 유지
-- 사용자-facing copy 유지
-- CI, CodeQL, UTF-8, typecheck, unit test 통과
+- [x] #200~#205가 근거와 함께 닫힘
+- [x] #200~#205 PR이 `main`에 머지됨
+- [x] Worker route, service/use-case, repository/adapter, mapper 책임 분리
+- [x] Supabase REST 호출 경계 정리
+- [x] Kakao/Naver OAuth 성공 경로 유지
+- [x] API path/response shape 유지
+- [x] 사용자-facing copy 유지
+- [x] CI, CodeQL, UTF-8, typecheck, unit test 통과
+- [ ] #206 문서 PR merge와 최종 parent issue close
 
 ## 관련 문서
 
@@ -185,6 +204,7 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 - main merge commit SHA 기록
 - CI 링크 기록
 - release note에 중복 없이 정리
+- `1.2.8` 후보 릴리즈 노트 작성
 
 ## 리팩터 중단 조건
 
@@ -202,8 +222,8 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 
 리팩터 완료 후 아래 질문에 답해야 합니다.
 
-- SOLID 평가가 “양호~우수 사이”에서 “우수”로 올라갔는가?
-- Worker 운영 backend가 앱 레포에서도 신뢰 가능한 API provider가 되었는가?
-- 다른 agent가 #199와 wiki만 보고 후속 작업을 이어갈 수 있는가?
-- CodeQL/Security/Quality finding이 새로 생기지 않았는가?
-- 문서와 release note가 실제 변경과 맞는가?
+- SOLID 평가가 “양호~우수 사이”에서 “우수”로 올라갔는가? 현재 판단: Worker 핵심 경계 기준 우수.
+- Worker 운영 backend가 앱 레포에서도 신뢰 가능한 API provider가 되었는가? 현재 판단: response shape 회귀 테스트와 API 호환성 정책으로 보강됨.
+- 다른 agent가 #199와 wiki만 보고 후속 작업을 이어갈 수 있는가? 현재 판단: parent/sub-issue/PR/SHA/CI 링크로 가능.
+- CodeQL/Security/Quality finding이 새로 생기지 않았는가? #200~#205 PR 기준 통과.
+- 문서와 release note가 실제 변경과 맞는가? #206에서 최종 확인.
