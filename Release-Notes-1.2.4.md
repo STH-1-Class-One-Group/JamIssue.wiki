@@ -32,8 +32,15 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `refactor: remove residual coordinator and facade indirection (#192)`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #186 | ci: accelerate node builds with ghcr cache | `e6cf23b` | 명시된 closing issue 없음 |
+| PR #187 | refactor: split api models by domain | `a5c5dd6` | 명시된 closing issue 없음 |
+| PR #188 | refactor: split public event service responsibilities | `9d22e51` | 명시된 closing issue 없음 |
+| PR #189 | refactor: split bootstrap effect responsibilities | `0be0e3e` | 명시된 closing issue 없음 |
+| PR #190 | refactor: split orm models by domain | `166e715` | 명시된 closing issue 없음 |
+| PR #191 | refactor: split sample place generator responsibilities | `ea31fd6` | 명시된 closing issue 없음 |
+| PR #192 | refactor: remove residual coordinator and facade indirection | `e986c4d` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

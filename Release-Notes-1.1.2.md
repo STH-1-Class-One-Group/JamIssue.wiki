@@ -31,8 +31,13 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Merge pull request #118 from STH-1-Class-One-Group/codex/vite-security-bump`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #114 | Bump PyJWT for security fix | `205c285` | 명시된 closing issue 없음 |
+| PR #115 | Upgrade GitHub Actions Node runtime to 22 | `2bbd9b6` | 명시된 closing issue 없음 |
+| PR #116 | Bump cryptography for security fixes | `2d4a3f9` | 명시된 closing issue 없음 |
+| PR #117 | Build python-multipart for security fix | `f2a19a5` | 명시된 closing issue 없음 |
+| PR #118 | Build Vitest to clear Vite advisories | `f496345` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

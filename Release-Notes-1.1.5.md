@@ -32,8 +32,15 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Merge pull request #142 from STH-1-Class-One-Group/codex/app-stage-props-phase2`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #136 | Refactor repository normalized review queries | `8984faa` | 명시된 closing issue 없음 |
+| PR #137 | Build pytest security bump | `1535ecf` | 명시된 closing issue 없음 |
+| PR #138 | Refactor unreachable notification wrappers | `1bb0ab1` | 명시된 closing issue 없음 |
+| PR #139 | Refactor legacy repository module retirement | `e0883e8` | 명시된 closing issue 없음 |
+| PR #140 | Refactor app route state helpers | `6ca327f` | 명시된 closing issue 없음 |
+| PR #141 | Refactor MyPagePanel section boundaries | `bf8f055` | 명시된 closing issue 없음 |
+| PR #142 | Refactor app stage props by domain | `724d788` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

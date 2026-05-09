@@ -30,21 +30,23 @@
 
 ## 포함 PR / 커밋
 
-- #214 Optimize review list re-renders: https://github.com/STH-1-Class-One-Group/JamIssue/pull/214
-- #217 Review list performance follow-up: https://github.com/STH-1-Class-One-Group/JamIssue/pull/217
-- #218 Production secret validation: https://github.com/STH-1-Class-One-Group/JamIssue/pull/218
-- #219 Filter places test coverage: https://github.com/STH-1-Class-One-Group/JamIssue/pull/219
-- #220 Optimize place lookup: https://github.com/STH-1-Class-One-Group/JamIssue/pull/220
-- #223 Optimize review navigation lookup: https://github.com/STH-1-Class-One-Group/JamIssue/pull/223
-- #224 Worker baseline refactor gate: https://github.com/STH-1-Class-One-Group/JamIssue/pull/224
-- #225 Worker contract boundaries: https://github.com/STH-1-Class-One-Group/JamIssue/pull/225
-- #226 Worker base data read-model split: https://github.com/STH-1-Class-One-Group/JamIssue/pull/226
-- #227 Worker review domain service split: https://github.com/STH-1-Class-One-Group/JamIssue/pull/227
-- #228 Worker account/community/admin boundaries: https://github.com/STH-1-Class-One-Group/JamIssue/pull/228
-- #229 Worker routing runtime cleanup: https://github.com/STH-1-Class-One-Group/JamIssue/pull/229
-- #230 Worker docs and release traceability: https://github.com/STH-1-Class-One-Group/JamIssue/pull/230
-- #233 Fix GitHub security alerts: https://github.com/STH-1-Class-One-Group/JamIssue/pull/233
-- #235 Fix remaining Dependabot and CodeQL alerts: https://github.com/STH-1-Class-One-Group/JamIssue/pull/235
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #214 | Stabilize auto-load callback without ReviewList null props | `e20d7c7` | 명시된 closing issue 없음 |
+| PR #217 | Stabilize ReviewList item active-state props | `0efabf0` | 명시된 closing issue 없음 |
+| PR #218 | Require explicit production auth secrets | `dd3dc62` | 명시된 closing issue 없음 |
+| PR #219 | Add unit tests for filterPlacesByCategory | `24e1d8e` | 명시된 closing issue 없음 |
+| PR #220 | Optimize place lookup in getRoutePreviewPlaces | `9f51bbc` | 명시된 closing issue 없음 |
+| PR #223 | Optimize array lookup in reviewNavigation.ts | `cc1e2d1` | 명시된 closing issue 없음 |
+| PR #224 | Record Worker SOLID baseline gate | `64bd982` | #200 |
+| PR #225 | Type Worker runtime dependency boundaries | `4583b15` | #201 |
+| PR #226 | Split Worker base data read model | `cdf774a` | #202 |
+| PR #227 | Split Worker review domain service | `93d13f7` | #203 |
+| PR #228 | Split Worker account community admin boundaries | `21dd8d5` | #204 |
+| PR #229 | Refactor Worker routing runtime boundaries | `3da0fdd` | #205 |
+| PR #230 | Document Worker SOLID hardening traceability | `0507f77` | #206 |
+| PR #233 | Fix GitHub security alerts | `b1171d1` | #232 |
+| PR #235 | Fix remaining Dependabot and CodeQL alerts | `90fa884` | #234 |
 
 ## 검증 근거
 

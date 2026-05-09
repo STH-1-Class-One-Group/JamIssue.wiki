@@ -29,8 +29,19 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `fix: restore utf-8 copy (#135)`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #125 | Refactor API client domain split | `70b731e` | 명시된 closing issue 없음 |
+| PR #126 | Refactor FastAPI routers by domain | `2ca9e6f` | 명시된 closing issue 없음 |
+| PR #127 | Refactor notification and admin repository data access | `d79513f` | 명시된 closing issue 없음 |
+| PR #128 | Refactor MyPagePanel into section components | `64500c6` | 명시된 closing issue 없음 |
+| PR #129 | Refactor app coordinator services | `77694b0` | 명시된 closing issue 없음 |
+| PR #130 | Refactor app coordinator actions | `2152ca0` | 명시된 closing issue 없음 |
+| PR #131 | Refactor profile and public bundle repositories | `8193cab` | 명시된 closing issue 없음 |
+| PR #132 | Refactor review action boundaries | `d169944` | 명시된 closing issue 없음 |
+| PR #133 | Refactor page stage view contracts | `c76fd83` | 명시된 closing issue 없음 |
+| PR #134 | Refactor comment thread components | `e8c2753` | 명시된 closing issue 없음 |
+| PR #135 | Fix broken UTF-8 copy | `a542c0d` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

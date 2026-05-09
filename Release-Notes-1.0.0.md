@@ -27,8 +27,10 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Clamp authenticated back navigation inside app (#74)`
-- GitHub Release 원문: 리팩토링 버전
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #74 | Keep authenticated back navigation inside the app | `47070fe` | 명시된 closing issue 없음 |
+| GitHub Release 원문 | 리팩토링 버전 | `47070fe` | 해당 없음 |
 
 ## 검증 근거
 

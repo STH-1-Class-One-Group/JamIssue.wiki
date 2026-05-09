@@ -31,8 +31,12 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `fix: nudge top-right settings button inward (#196)`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #193 | fix: move alerts under settings and stabilize build | `5a11638` | 명시된 closing issue 없음 |
+| PR #194 | fix: restore settings gear entry | `84f16d2` | 명시된 closing issue 없음 |
+| PR #195 | fix: move settings menu back to top-right | `ead6edc` | 명시된 closing issue 없음 |
+| PR #196 | fix: nudge top-right settings button inward | `1340a2a` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

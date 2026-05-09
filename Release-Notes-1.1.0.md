@@ -32,8 +32,47 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `[skip ci] docs: refresh root readme`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #76 | fix: restore weekly public-event-sync cron (#75) | `d076962` | #75 커밋 제목 참조 |
+| PR #77 | Refactor map stage prop contracts | `cfa8bc8` | 명시된 closing issue 없음 |
+| PR #78 | Refactor feed and my-page panel contracts | `94bbc23` | 명시된 closing issue 없음 |
+| PR #79 | Refactor review service policy helpers | `73cd35b` | 명시된 closing issue 없음 |
+| PR #80 | Test review state contracts | `db083ed` | 명시된 closing issue 없음 |
+| PR #81 | refactor: split store domains and review repository facade | `8367b3d` | 명시된 closing issue 없음 |
+| PR #82 | Refactor app store domains and page repository facade | `efbcd2c` | 명시된 closing issue 없음 |
+| PR #83 | Refactor bootstrap status runtime store | `d363034` | 명시된 closing issue 없음 |
+| PR #84 | Refactor bootstrap fetch responsibilities | `20bd0e0` | 명시된 closing issue 없음 |
+| PR #85 | Add my-page route navigation into course tab | `aaba987` | 명시된 closing issue 없음 |
+| PR #86 | Fix my-page route tab scroll jump | `22b1e6f` | 명시된 closing issue 없음 |
+| PR #87 | fix: clean up mojibake strings | `e2be86b` | 명시된 closing issue 없음 |
+| PR #88 | Refactor runtime store split | `1db07ac` | 명시된 closing issue 없음 |
+| PR #89 | Refactor notification and admin wiring | `96334c0` | 명시된 closing issue 없음 |
+| PR #90 | Extract app shell selector hooks | `6d32326` | 명시된 closing issue 없음 |
+| PR #91 | Refactor my-page service boundary | `21e87bd` | 명시된 closing issue 없음 |
+| PR #92 | Refactor stamp service boundary | `88b1212` | 명시된 closing issue 없음 |
+| PR #93 | Refactor place service boundary | `3b7bf82` | 명시된 closing issue 없음 |
+| PR #94 | Refactor course service boundary | `f7f24d9` | 명시된 closing issue 없음 |
+| PR #95 | Refactor bootstrap service boundary | `0e3d580` | 명시된 closing issue 없음 |
+| PR #96 | Remove remaining page service boundary | `bb8d0de` | 명시된 closing issue 없음 |
+| PR #97 | Harden service facade contracts | `e488aa9` | 명시된 closing issue 없음 |
+| PR #98 | Refresh backend refactor roadmap | `2240b7a` | 명시된 closing issue 없음 |
+| PR #99 | Fix my-feed action button alignment | `9882513` | 명시된 closing issue 없음 |
+| PR #100 | Refactor public and protected smoke checks | `b6fa28f` | 명시된 closing issue 없음 |
+| PR #101 | Clean up broken encoding and dead code | `79a37ff` | 명시된 closing issue 없음 |
+| PR #102 | Refactor app shell composition cleanup | `7b61883` | 명시된 closing issue 없음 |
+| PR #103 | Cut over review service repository boundary | `500ce07` | 명시된 closing issue 없음 |
+| PR #104 | Refactor auth, admin, notification, and account repository facades | `fed24b1` | 명시된 closing issue 없음 |
+| PR #105 | Refactor app shell coordinator composition | `5f7df73` | 명시된 closing issue 없음 |
+| PR #106 | Refactor NaverMap interaction boundaries | `2fd78f1` | 명시된 closing issue 없음 |
+| PR #107 | Refactor app domain state selectors | `cdc6e5d` | 명시된 closing issue 없음 |
+| PR #108 | Harden protected smoke contracts and docs | `3c1bfcf` | 명시된 closing issue 없음 |
+| PR #109 | Refactor auth admin notification account service boundaries | `dbf7d4f` | 명시된 closing issue 없음 |
+| PR #110 | Refactor app shell coordinator composition | `f61146e` | 명시된 closing issue 없음 |
+| PR #111 | Refactor NaverMap viewport and status boundaries | `f2f5d8f` | 명시된 closing issue 없음 |
+| PR #112 | Refactor grouped app domain state | `ed17e11` | 명시된 closing issue 없음 |
+| PR #113 | Harden protected smoke contracts and docs (redo) | `5dd3c8e` | 명시된 closing issue 없음 |
+| direct commit | [skip ci] docs: refresh root readme | `78c4759` | 해당 없음 |
 
 ## 검증 근거
 

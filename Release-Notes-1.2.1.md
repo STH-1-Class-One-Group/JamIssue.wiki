@@ -31,8 +31,9 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Refactor full TypeScript migration`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| direct commit | Refactor full TypeScript migration | `b969a14` | 해당 없음 |
 
 ## 검증 근거
 

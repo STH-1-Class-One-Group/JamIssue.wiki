@@ -30,8 +30,9 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Chore add ESLint gate and refresh README`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| direct commit | Chore add ESLint gate and refresh README | `3c91ed4` | 해당 없음 |
 
 ## 검증 근거
 

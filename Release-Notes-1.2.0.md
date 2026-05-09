@@ -30,8 +30,10 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Refactor worker social auth flow (#144)`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #143 | feat: add kakao login to worker auth | `dd3c39f` | 명시된 closing issue 없음 |
+| PR #144 | Refactor worker social auth flow | `085f6d7` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

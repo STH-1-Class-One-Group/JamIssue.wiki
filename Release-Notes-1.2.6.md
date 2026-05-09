@@ -32,8 +32,10 @@
 
 ## 포함 PR / 커밋
 
-- #197 `fix: remove unused normalized repository imports`
-- #198 `refactor: stabilize backend worker boundaries`
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #197 | fix: remove unused normalized repository imports | `c1b0221` | 명시된 closing issue 없음 |
+| PR #198 | refactor: stabilize backend worker boundaries | `4da3cdb` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

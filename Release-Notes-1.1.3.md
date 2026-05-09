@@ -30,8 +30,14 @@
 
 ## 포함 PR / 커밋
 
-- tag commit: `Merge pull request #124 from STH-1-Class-One-Group/codex/code-quality-cleanup-5`
-- GitHub Release 원문 기준 상세 PR 목록은 당시 Release에 미기록
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #119 | Clean up code quality warnings | `1eb67cd` | 명시된 closing issue 없음 |
+| PR #120 | Reduce remaining code quality warnings | `7373209` | 명시된 closing issue 없음 |
+| PR #121 | Reduce remaining frontend code quality findings | `e74b7f6` | 명시된 closing issue 없음 |
+| PR #122 | Trim exact remaining quality findings | `688e176` | 명시된 closing issue 없음 |
+| PR #123 | Fix exact useless conditional and empty except findings | `613a9dd` | 명시된 closing issue 없음 |
+| PR #124 | Remove empty except in naver oauth | `66fd3fd` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 

@@ -30,12 +30,14 @@
 
 ## 포함 PR / 커밋
 
-- #207 ReviewListItem 렌더 최적화
-- #208 Naver login callback 구조화
-- #209 Review collection patch 최적화
-- #210 Feed review list callback 안정화
-- #212 Feed/Course render prop stability
-- #213 My Feed edit render stability
+| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
+| --- | --- | --- | --- |
+| PR #207 | Optimize ReviewListItem to prevent unnecessary re-renders | `67b6a82` | 명시된 closing issue 없음 |
+| PR #208 | Refactor Naver login callback to use structured query parameters | `3bfcc94` | 명시된 closing issue 없음 |
+| PR #209 | Optimize and stabilize review patch updates in useReviewCollectionState | `f7c091f` | 명시된 closing issue 없음 |
+| PR #210 | preserve React.memo in feed review list | `cb78b76` | 명시된 closing issue 없음 |
+| PR #212 | Refactor render prop stability | `2aef09d` | 명시된 closing issue 없음 |
+| PR #213 | Memoize MyFeedReviewCard to prevent list-wide re-renders on keystrokes | `c6e1db0` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 
