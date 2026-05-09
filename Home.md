@@ -9,17 +9,18 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
 - 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 - 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
-- 최신 릴리즈 후보: [1.2.8](Release-Notes)
+- 최신 릴리즈 후보: [1.2.8 후보](Release-Notes-1.2.8)
 
 ## 먼저 볼 문서
 
 1. [릴리즈 노트](Release-Notes)
-2. [개발 가이드](Development-Guide)
-3. [배포 런북](Deploy-Runbook)
-4. [데이터 운영](Data-Operations)
-5. [아키텍처 개요](Architecture-Overview)
-6. [API 호환성 정책](API-Compatibility-Policy)
-7. [리팩터 로드맵](Refactor-Roadmap)
+2. [1.2.8 후보 노트](Release-Notes-1.2.8)
+3. [개발 가이드](Development-Guide)
+4. [배포 런북](Deploy-Runbook)
+5. [데이터 운영](Data-Operations)
+6. [아키텍처 개요](Architecture-Overview)
+7. [API 호환성 정책](API-Compatibility-Policy)
+8. [리팩터 로드맵](Refactor-Roadmap)
 
 ## 제품 기준 문서
 
@@ -46,7 +47,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 
 ## 에이전트 작업 기준
 
-에이전트에게 작업을 위임하거나 다른 모델에 맥락을 전달할 때는 아래 문서를 먼저 확인합니다.
+에이전트에게 작업을 위임하거나 다른 모델에게 맥락을 전달할 때는 아래 문서를 먼저 확인합니다.
 
 - [Agent Plan Template](Agent-Plan-Template)
 - [Refactor Agent Handoff](Refactor-Agent-Handoff)
@@ -74,7 +75,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - API, 배포, 보안 제약
 - parent issue와 sub-issue 맥락
 
-줄여도 되는 것:
+줄여야 하는 것:
 
 - 중복 문장
 - 깨진 인코딩
