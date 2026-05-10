@@ -14,13 +14,12 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 ## 먼저 볼 문서
 
 1. [릴리즈 노트](Release-Notes)
-2. [1.2.9 릴리즈 노트](Release-Notes-1.2.9)
-3. [개발 가이드](Development-Guide)
-4. [배포 런북](Deploy-Runbook)
-5. [데이터 운영](Data-Operations)
-6. [아키텍처 개요](Architecture-Overview)
-7. [API 호환성 정책](API-Compatibility-Policy)
-8. [리팩터 로드맵](Refactor-Roadmap)
+2. [개발 가이드](Development-Guide)
+3. [배포 런북](Deploy-Runbook)
+4. [데이터 운영](Data-Operations)
+5. [아키텍처 개요](Architecture-Overview)
+6. [API 호환성 정책](API-Compatibility-Policy)
+7. [리팩터 로드맵](Refactor-Roadmap)
 
 ## 제품 기준 문서
 
