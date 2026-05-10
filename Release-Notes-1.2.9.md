@@ -4,16 +4,16 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 상태 | 후보 |
-| 릴리즈 날짜 | 미정 |
-| 태그 | 미발행 |
+| 상태 | 정식 릴리즈 |
+| 릴리즈 날짜 | 2026-05-11 |
+| 태그 | `release-v1.2.9` |
 | 기준 commit | `f765939d78558e6f1fbb9fd575f4412c49842951` |
-| GitHub Release | 해당 없음 |
+| GitHub Release | [JamIssue 1.2.9](https://github.com/STH-1-Class-One-Group/JamIssue/releases/tag/release-v1.2.9) |
 | 비교 기준 | `1.2.8 / ee7bde3f76f0d700ff774e2527b2061ce68d0108` 이후 |
 
 ## 요약
 
-1.2.9는 1.2.8 이후의 refactoring release candidate입니다. 신규 사용자 기능보다 운영 안정성, 유지보수성, SOLID 경계 강화를 목표로 합니다.
+1.2.9는 1.2.8 이후의 refactoring release입니다. 신규 사용자 기능보다 운영 안정성, 유지보수성, SOLID 경계 강화를 목표로 합니다.
 
 주요 축은 두 가지입니다.
 
@@ -32,8 +32,8 @@
 - Worker runtime/service/data contract가 central `types.ts`로 되돌아가지 않도록 source-quality gate를 강화했습니다.
 - `src/components`와 `src/hooks`의 root `src/types.ts` barrel import를 0개로 줄였습니다.
 - FastAPI active app code의 `.models` compatibility facade import를 0개로 줄였습니다.
-- main CI, production-smoke, CodeQL은 각 PR merge 후 성공 상태를 확인했습니다.
-- 현재 GitHub CLI token에는 `security_events` scope가 없어 Dependabot/code-scanning open alert 수는 API로 확정하지 못했습니다. 정식 릴리즈 전 권한 있는 Security 경로로 재확인이 필요합니다.
+- main CI, production-smoke, CodeQL은 최종 main 기준 성공 상태를 확인했습니다.
+- Dependabot open alert와 Code scanning open alert는 GitHub API 기준 0건으로 확인했습니다.
 
 ## 포함 PR / 커밋
 
@@ -69,15 +69,16 @@
 
 ## 검증 근거
 
-- main CI: [25631702051](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25631702051)
-- production-smoke: [25631702047](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25631702047)
-- CodeQL: [25631701717](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25631701717), [25631701714](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25631701714)
+- main CI: [25632031588](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25632031588)
+- production-smoke: [25632031596](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25632031596)
+- CodeQL: [25632031285](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25632031285), [25632031299](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25632031299)
+- Security: Dependabot open alert 0건, Code scanning open alert 0건
 - Local validation: `check:numeric-literals`, `lint`, `typecheck`, `test:unit`, `build`, `git diff --check`, UTF-8 integrity check
 - FastAPI validation: `..\.tools\python313\python.exe -m pytest tests`
 
 ## 제외 범위
 
-- 정식 GitHub Release/tag 발행은 아직 수행하지 않았습니다.
+- 신규 사용자 기능은 포함하지 않습니다.
 - 신규 사용자 기능은 포함하지 않습니다.
 - API path/response shape, DB schema, OAuth provider 성공 경로를 변경하지 않았습니다.
 - 사용자-facing copy 변경과 시각 redesign은 포함하지 않았습니다.

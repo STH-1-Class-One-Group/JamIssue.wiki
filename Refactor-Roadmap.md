@@ -60,7 +60,7 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 
 - frontend, Worker, FastAPI 기준 config class/token layer 분리
 - numeric literal quality gate 추가
-- 1.2.9 후보 릴리즈 노트에 config hardening 축 기록
+- 1.2.9 릴리즈 노트에 config hardening 축 기록
 
 ### #254 1.2.9 interface-locality 리팩터링
 
@@ -85,7 +85,7 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 - `src/components`와 `src/hooks`의 root `src/types.ts` import 0개
 - FastAPI active app code의 `.models` facade import 0개
 - source-quality gate가 위 회귀를 차단
-- 1.2.9 후보 릴리즈 노트와 parent/child issue evidence 갱신
+- 1.2.9 릴리즈 노트와 parent/child issue evidence 갱신
 
 ## 진행 중인 운영 리팩터 후속
 
