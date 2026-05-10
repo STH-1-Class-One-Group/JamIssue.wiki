@@ -9,7 +9,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
 - 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 - 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
-- 최신 릴리즈: [1.2.8](Release-Notes-1.2.8)
+- 최신 정식 릴리즈: [1.2.8](Release-Notes-1.2.8)
 - 최신 릴리즈 후보: [1.2.9](Release-Notes-1.2.9)
 
 ## 먼저 볼 문서
@@ -49,7 +49,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 
 ## 에이전트 작업 기준
 
-에이전트에게 작업을 위임하거나 다른 모델에게 맥락을 전달할 때는 아래 문서를 먼저 확인합니다.
+다른 agent나 모델에게 작업을 넘길 때는 아래 문서를 먼저 전달합니다.
 
 - [Agent Plan Template](Agent-Plan-Template)
 - [Refactor Agent Handoff](Refactor-Agent-Handoff)
@@ -60,11 +60,11 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 문서 링크는 [개발 가이드](Development-Guide)처럼 클릭 가능한 Wiki 링크를 사용합니다.
 - 문서명을 백틱으로만 감싸 접근 불가능하게 만들지 않습니다.
 - `.md` 확장자 대신 GitHub Wiki page slug를 링크합니다.
-- 운영/제품/설계 문서는 한글을 기본으로 작성합니다.
-- 에이전트 주입용 문서만 영어를 허용합니다.
+- 운영, 제품, 설계 문서는 한국어를 기본으로 작성합니다.
+- agent 주입용 문서만 필요할 때 영어를 허용합니다.
 - Mermaid 노드에는 따옴표를 사용해 GitHub 렌더링 실패를 줄입니다.
 
-## 문서 복원 기준
+## 문서 보존 기준
 
 위키 정리 작업은 내용을 줄이는 작업이 아닙니다.
 
