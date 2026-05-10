@@ -9,12 +9,12 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
 - 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 - 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
-- 최신 릴리즈 후보: [1.2.8 후보](Release-Notes-1.2.8)
+- 최신 릴리즈: [1.2.8](Release-Notes-1.2.8)
 
 ## 먼저 볼 문서
 
 1. [릴리즈 노트](Release-Notes)
-2. [1.2.8 후보 노트](Release-Notes-1.2.8)
+2. [1.2.8 릴리즈 노트](Release-Notes-1.2.8)
 3. [개발 가이드](Development-Guide)
 4. [배포 런북](Deploy-Runbook)
 5. [데이터 운영](Data-Operations)

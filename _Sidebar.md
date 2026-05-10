@@ -1,6 +1,6 @@
 - [홈](Home)
 - [릴리즈 노트](Release-Notes)
-  - [1.2.8 후보](Release-Notes-1.2.8)
+  - [1.2.8](Release-Notes-1.2.8)
   - [1.2.7](Release-Notes-1.2.7)
   - [1.2.6](Release-Notes-1.2.6)
   - [1.2.5](Release-Notes-1.2.5)

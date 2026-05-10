@@ -1,19 +1,19 @@
-# JamIssue 1.2.8 후보
+# JamIssue 1.2.8
 
 ## 릴리즈 메타
 
 | 항목 | 값 |
 | --- | --- |
-| 상태 | 후보 |
-| 릴리즈 날짜 | 2026-05-09 |
-| 태그 | 미발행 |
-| 기준 commit | `cc1e2d15eec3d753cfd9630c09e71a5930d16144` |
-| GitHub Release | 해당 없음 |
-| 비교 기준 | `1.2.7 / c6e1db0f36baeb7232c475ba35639a29133a12e9..origin/main` |
+| 상태 | 정식 릴리즈 |
+| 릴리즈 날짜 | 2026-05-10 |
+| 태그 | `release-v1.2.8` |
+| 기준 commit | `ee7bde3f76f0d700ff774e2527b2061ce68d0108` |
+| GitHub Release | [JamIssue 1.2.8](https://github.com/STH-1-Class-One-Group/JamIssue/releases/tag/release-v1.2.8) |
+| 비교 기준 | `1.2.7 / c6e1db0f36baeb7232c475ba35639a29133a12e9..ee7bde3f76f0d700ff774e2527b2061ce68d0108` |
 
 ## 요약
 
-1.2.8 후보는 1.2.7 이후 렌더링 낭비를 더 줄이고, production secret 검증과 GitHub Security alert 대응을 포함해 Worker-first 백엔드 안정성을 보강한 릴리즈 후보입니다.
+1.2.8은 1.2.7 이후 렌더링 낭비를 더 줄이고, production secret 검증과 GitHub Security alert 대응을 포함해 Worker-first 백엔드 안정성을 보강한 릴리즈입니다.
 
 ## 사용자 관점 변화
 
@@ -26,6 +26,7 @@
 - Worker runtime contract, base data read-model, review domain, account/community/admin, routing runtime 경계를 route, service/use-case, repository/adapter, mapper/assembler 기준으로 정리했습니다.
 - production/staging 환경에서 session/JWT secret을 명시적으로 요구하도록 검증을 강화했습니다.
 - `postcss`를 `8.5.10`으로 올리고 Worker error response에서 stack/Error detail 노출을 차단해 Dependabot과 CodeQL open alert를 0건으로 정리했습니다.
+- 리뷰 상세 이동 로딩 가드와 auth-cookie 환경 동작 문서를 보강했습니다.
 - Worker tracked-source one-line blob 방지, route boundary, response shape, owner/403/security 회귀 테스트를 보강했습니다.
 
 ## 포함 PR / 커밋
@@ -47,19 +48,20 @@
 | PR #230 | Document Worker SOLID hardening traceability | `0507f77` | #206 |
 | PR #233 | Fix GitHub security alerts | `b1171d1` | #232 |
 | PR #235 | Fix remaining Dependabot and CodeQL alerts | `90fa884` | #234 |
+| PR #236 | Harden review navigation load guards, clarify auth-cookie env behavior, and fill regression test/docs gaps | `ee7bde3` | 명시된 closing issue 없음 |
 
 ## 검증 근거
 
-- main CI 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25593507918
-- production-smoke 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25593507921
-- CodeQL 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25593507688
-- CodeQL 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25593507703
+- main CI 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25618502792
+- production-smoke 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25618502786
+- CodeQL 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25618502650
+- CodeQL 성공: https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25618502554
 - GitHub Security API 기준 open Dependabot alert 없음, open code scanning alert 없음.
 
 ## 제외 범위
 
-- 1.2.7에 포함된 PR #207~#213은 이번 후보 범위에서 제외합니다.
-- 정식 GitHub Release/tag 생성은 아직 하지 않았습니다.
+- 1.2.7에 포함된 PR #207~#213은 이번 릴리즈 범위에서 제외합니다.
+- 정식 GitHub Release/tag 생성 이후 문서화한 릴리즈이며, 앱 코드 변경은 포함하지 않았습니다.
 
 ## 관련 문서
 
