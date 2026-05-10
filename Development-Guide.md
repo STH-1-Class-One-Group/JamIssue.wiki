@@ -120,11 +120,27 @@ PowerShell에서 이슈 본문을 작성할 때 Markdown 백틱이 깨질 수 �
 - [ ] 테스트 또는 검증 명령 실행
 - [ ] 관련 이슈 체크리스트에 근거 기록
 
+## Config hardening 기준
+
+production code에 의미 있는 raw number를 직접 추가하지 않습니다. 새 수치가 필요하면 먼저 소유 영역을 정합니다.
+
+| 영역 | 기준 |
+| --- | --- |
+| 지도/좌표/마커 | `src/config/mapConfig.ts` |
+| UI token과 visual config | `src/config/uiTokenConfig.ts`, `src/styles/tokens.css` |
+| 프론트 런타임 limit | `src/config/runtimeLimitConfig.ts` |
+| Worker runtime | `deploy/api-worker-shell/config/runtime.ts` |
+| FastAPI local/fallback runtime | `backend/app/runtime_config.py` |
+| 허용 예외 | `config/numeric-literal-allowlist.json` |
+
+기본 허용 예외는 `0`, `1`, `-1`, index, HTTP status, test fixture, protocol/version literal처럼 의미가 코드 문맥에서 명확한 값입니다. 그 외 production numeric literal은 allowlist에 category와 reason을 남기거나 config class/CSS token으로 이동합니다.
+
 ## 로컬 검증 세부
 
 Frontend/Worker:
 
 ```bash
+npm run check:numeric-literals
 npm run lint
 npm run typecheck
 npm run test:unit

@@ -4,7 +4,7 @@
 
 JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장기적으로 안전하게 유지할 수 있는 구조가 필요합니다.
 
-현재 구조는 Worker-first BFF + 모듈형 모놀리식입니다. #200~#205를 통해 Worker 내부 책임 경계는 route, service/use-case, repository/adapter, mapper/assembler 기준으로 분리됐고, #206에서 문서와 릴리즈 추적성을 마무리합니다.
+현재 구조는 Worker-first BFF + 모듈형 모놀리식입니다. #200~#206을 통해 Worker 내부 책임 경계는 route, service/use-case, repository/adapter, mapper/assembler 기준으로 분리됐고, #238~#245에서는 레포 전역 하드코딩 수치/좌표 Config hardening을 진행합니다.
 
 ## 해결하려는 문제
 
@@ -31,7 +31,7 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 | [#203 Review domain service split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/203) | 완료 | [#227](https://github.com/STH-1-Class-One-Group/JamIssue/pull/227) | `93d13f7ab58908727c291028486bd6b7159a26e7` |
 | [#204 My/community/admin service boundaries](https://github.com/STH-1-Class-One-Group/JamIssue/issues/204) | 완료 | [#228](https://github.com/STH-1-Class-One-Group/JamIssue/pull/228) | `21dd8d58ac51ea3a980018e68261e493a47d7264` |
 | [#205 Routing runtime cleanup](https://github.com/STH-1-Class-One-Group/JamIssue/issues/205) | 완료 | [#229](https://github.com/STH-1-Class-One-Group/JamIssue/pull/229) | `3da0fdd7bf9aafadd0aeaa5300169ddab7036fd3` |
-| [#206 Docs and release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206) | 진행 중 | [#230](https://github.com/STH-1-Class-One-Group/JamIssue/pull/230) | merge 후 #206에 기록 |
+| [#206 Docs and release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206) | 완료 | [#230](https://github.com/STH-1-Class-One-Group/JamIssue/pull/230) | `0507f773dcd0fd97b1df74b675abaaf4a6c9501c` |
 
 ## 브랜치 규칙
 
@@ -69,7 +69,38 @@ JamIssue는 기능 구현이 가능한 상태를 넘어, 운영 백엔드를 장
 - [x] API path/response shape 유지
 - [x] 사용자-facing copy 유지
 - [x] CI, CodeQL, UTF-8, typecheck, unit test 통과
-- [ ] #206 문서 PR merge와 최종 parent issue close
+- [x] #206 문서 PR merge와 최종 parent issue close
+
+## 현재 Config Hardening Epic
+
+부모 이슈:
+
+- [#238 Epic: 레포 전역 하드코딩 수치와 좌표 Config 분리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/238)
+
+서브 이슈:
+
+| 이슈 | 상태 | PR | Main merge SHA |
+| --- | --- | --- | --- |
+| [#239 하드코딩 수치 audit와 품질 게이트 기준선](https://github.com/STH-1-Class-One-Group/JamIssue/issues/239) | 완료 | [#246](https://github.com/STH-1-Class-One-Group/JamIssue/pull/246) | `e70ded4f21bd8f2e9a7fa0644d699e626c9a9897` |
+| [#240 지도/좌표/마커 Config 분리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/240) | 완료 | [#247](https://github.com/STH-1-Class-One-Group/JamIssue/pull/247), [#248](https://github.com/STH-1-Class-One-Group/JamIssue/pull/248) | `141f27d1803e499dc74c49bccff2c272074aae1e`, `2597f982e1bff0ece06e98020f8cd624472721e4` |
+| [#241 UI/layout token 분리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/241) | 완료 | [#249](https://github.com/STH-1-Class-One-Group/JamIssue/pull/249) | `1e87b79d113e0376345b5985440f8496982b240b` |
+| [#242 Frontend runtime limit Config 분리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/242) | 완료 | [#250](https://github.com/STH-1-Class-One-Group/JamIssue/pull/250) | `a20928a7ed64dd88fd91c3b6b9eb85781c1c15be` |
+| [#243 Worker runtime Config 분리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/243) | 완료 | [#251](https://github.com/STH-1-Class-One-Group/JamIssue/pull/251) | `3bcbbc4fd9e28d3b70f4899461e95dafbb7eb9e4` |
+| [#244 FastAPI runtime Config 검토](https://github.com/STH-1-Class-One-Group/JamIssue/issues/244) | 완료 | [#252](https://github.com/STH-1-Class-One-Group/JamIssue/pull/252) | `08bfdcfa9071b69bf84e33828b27f608529ea2b7` |
+| [#245 문서와 릴리즈 추적성 정리](https://github.com/STH-1-Class-One-Group/JamIssue/issues/245) | 완료 | [#253](https://github.com/STH-1-Class-One-Group/JamIssue/pull/253) | `8d9065ab70e3dd61f6b01eaab30f1ed1a5c8a2e9` |
+
+목표:
+
+- 의미 있는 numeric literal을 owner-specific config class 또는 CSS token으로 이동합니다.
+- 새 production numeric literal은 allowlist 또는 config로 분류하지 않으면 `npm run check:numeric-literals`에서 실패하도록 유지합니다.
+- 사용자-facing copy, API path/response shape, DB schema, Kakao/Naver OAuth 성공 경로는 변경하지 않습니다.
+
+완료 기준:
+
+- [x] #239~#244가 근거와 함께 닫힘
+- [x] config class와 token layer가 frontend, Worker, FastAPI 기준으로 분리됨
+- [x] numeric literal quality gate 추가
+- [x] #245 문서 PR merge와 최종 parent issue close
 
 ## 관련 문서
 

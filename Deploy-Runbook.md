@@ -84,6 +84,7 @@ Worker 구조 변경 PR에서 추가 확인:
 - OAuth state mismatch 테스트
 - missing session secret 테스트
 - public import token 테스트
+- numeric literal quality gate
 - UTF-8 integrity check
 - tracked Worker `.ts` one-line blob 방지 검사
 
@@ -92,6 +93,25 @@ Worker 구조 변경 PR에서 추가 확인:
 - [트러블슈팅](Troubleshooting)
 - [API 호환성 정책](API-Compatibility-Policy)
 - [인증과 계정](Auth-and-Identity)
+
+## Config hardening 운영 기준
+
+운영 값, 좌표, 시간, 용량, 레이아웃 수치는 기능 코드에 직접 흩어두지 않고 소유권 있는 config 또는 token에 둡니다.
+
+| 영역 | 기준 위치 |
+| --- | --- |
+| 지도/좌표/마커 | `src/config/mapConfig.ts` |
+| UI token과 visual config | `src/config/uiTokenConfig.ts`, `src/styles/tokens.css` |
+| 프론트 런타임 limit | `src/config/runtimeLimitConfig.ts` |
+| Worker runtime | `deploy/api-worker-shell/config/runtime.ts` |
+| FastAPI local/fallback runtime | `backend/app/runtime_config.py` |
+| 허용 예외 | `config/numeric-literal-allowlist.json` |
+
+관련 검증:
+
+```bash
+npm run check:numeric-literals
+```
 
 ## 상세 배포 절차
 

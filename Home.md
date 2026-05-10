@@ -10,17 +10,19 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 - 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
 - 최신 릴리즈: [1.2.8](Release-Notes-1.2.8)
+- 최신 릴리즈 후보: [1.2.9](Release-Notes-1.2.9)
 
 ## 먼저 볼 문서
 
 1. [릴리즈 노트](Release-Notes)
-2. [1.2.8 릴리즈 노트](Release-Notes-1.2.8)
-3. [개발 가이드](Development-Guide)
-4. [배포 런북](Deploy-Runbook)
-5. [데이터 운영](Data-Operations)
-6. [아키텍처 개요](Architecture-Overview)
-7. [API 호환성 정책](API-Compatibility-Policy)
-8. [리팩터 로드맵](Refactor-Roadmap)
+2. [1.2.9 릴리즈 후보](Release-Notes-1.2.9)
+3. [1.2.8 릴리즈 노트](Release-Notes-1.2.8)
+4. [개발 가이드](Development-Guide)
+5. [배포 런북](Deploy-Runbook)
+6. [데이터 운영](Data-Operations)
+7. [아키텍처 개요](Architecture-Overview)
+8. [API 호환성 정책](API-Compatibility-Policy)
+9. [리팩터 로드맵](Refactor-Roadmap)
 
 ## 제품 기준 문서
 
