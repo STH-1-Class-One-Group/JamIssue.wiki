@@ -31,24 +31,32 @@
 
 ## 포함 PR / 커밋
 
-| 구분 | 제목 | merge/tag SHA | 해결 이슈 |
-| --- | --- | --- | --- |
-| PR #214 | Stabilize auto-load callback without ReviewList null props | `e20d7c7` | 명시된 closing issue 없음 |
-| PR #217 | Stabilize ReviewList item active-state props | `0efabf0` | 명시된 closing issue 없음 |
-| PR #218 | Require explicit production auth secrets | `dd3dc62` | 명시된 closing issue 없음 |
-| PR #219 | Add unit tests for filterPlacesByCategory | `24e1d8e` | 명시된 closing issue 없음 |
-| PR #220 | Optimize place lookup in getRoutePreviewPlaces | `9f51bbc` | 명시된 closing issue 없음 |
-| PR #223 | Optimize array lookup in reviewNavigation.ts | `cc1e2d1` | 명시된 closing issue 없음 |
-| PR #224 | Record Worker SOLID baseline gate | `64bd982` | #200 |
-| PR #225 | Type Worker runtime dependency boundaries | `4583b15` | #201 |
-| PR #226 | Split Worker base data read model | `cdf774a` | #202 |
-| PR #227 | Split Worker review domain service | `93d13f7` | #203 |
-| PR #228 | Split Worker account community admin boundaries | `21dd8d5` | #204 |
-| PR #229 | Refactor Worker routing runtime boundaries | `3da0fdd` | #205 |
-| PR #230 | Document Worker SOLID hardening traceability | `0507f77` | #206 |
-| PR #233 | Fix GitHub security alerts | `b1171d1` | #232 |
-| PR #235 | Fix remaining Dependabot and CodeQL alerts | `90fa884` | #234 |
-| PR #236 | Harden review navigation load guards, clarify auth-cookie env behavior, and fill regression test/docs gaps | `ee7bde3` | 명시된 closing issue 없음 |
+### 렌더링/성능 개선
+
+아래 항목은 별도 closing issue 없이 PR 단위로 병합했습니다.
+
+- [PR #214](https://github.com/STH-1-Class-One-Group/JamIssue/pull/214): 리뷰 목록 자동 로드 콜백 안정화 (`e20d7c7`)
+- [PR #217](https://github.com/STH-1-Class-One-Group/JamIssue/pull/217): ReviewList item active-state props 안정화 (`0efabf0`)
+- [PR #219](https://github.com/STH-1-Class-One-Group/JamIssue/pull/219): `filterPlacesByCategory` 단위 테스트 추가 (`24e1d8e`)
+- [PR #220](https://github.com/STH-1-Class-One-Group/JamIssue/pull/220): route preview place lookup 최적화 (`9f51bbc`)
+- [PR #223](https://github.com/STH-1-Class-One-Group/JamIssue/pull/223): `reviewNavigation.ts` 배열 lookup 최적화 (`cc1e2d1`)
+
+### Worker-first SOLID hardening
+
+- [PR #224](https://github.com/STH-1-Class-One-Group/JamIssue/pull/224): Worker SOLID 기준선 게이트 기록 (`64bd982`) / [#200](https://github.com/STH-1-Class-One-Group/JamIssue/issues/200)
+- [PR #225](https://github.com/STH-1-Class-One-Group/JamIssue/pull/225): Worker runtime dependency 타입 경계 정리 (`4583b15`) / [#201](https://github.com/STH-1-Class-One-Group/JamIssue/issues/201)
+- [PR #226](https://github.com/STH-1-Class-One-Group/JamIssue/pull/226): Worker base data read model 분리 (`cdf774a`) / [#202](https://github.com/STH-1-Class-One-Group/JamIssue/issues/202)
+- [PR #227](https://github.com/STH-1-Class-One-Group/JamIssue/pull/227): Worker review domain service 분리 (`93d13f7`) / [#203](https://github.com/STH-1-Class-One-Group/JamIssue/issues/203)
+- [PR #228](https://github.com/STH-1-Class-One-Group/JamIssue/pull/228): Worker account/community/admin 경계 분리 (`21dd8d5`) / [#204](https://github.com/STH-1-Class-One-Group/JamIssue/issues/204)
+- [PR #229](https://github.com/STH-1-Class-One-Group/JamIssue/pull/229): Worker routing runtime 경계 정리 (`3da0fdd`) / [#205](https://github.com/STH-1-Class-One-Group/JamIssue/issues/205)
+- [PR #230](https://github.com/STH-1-Class-One-Group/JamIssue/pull/230): Worker SOLID hardening 추적성 문서화 (`0507f77`) / [#206](https://github.com/STH-1-Class-One-Group/JamIssue/issues/206)
+
+### 보안/품질 보강
+
+- [PR #218](https://github.com/STH-1-Class-One-Group/JamIssue/pull/218): production auth secret 명시 설정 요구 (`dd3dc62`)
+- [PR #233](https://github.com/STH-1-Class-One-Group/JamIssue/pull/233): GitHub security alerts 1차 대응 (`b1171d1`) / [#232](https://github.com/STH-1-Class-One-Group/JamIssue/issues/232)
+- [PR #235](https://github.com/STH-1-Class-One-Group/JamIssue/pull/235): 남은 Dependabot/CodeQL alerts 정리 (`90fa884`) / [#234](https://github.com/STH-1-Class-One-Group/JamIssue/issues/234)
+- [PR #236](https://github.com/STH-1-Class-One-Group/JamIssue/pull/236): 리뷰 상세 이동 로딩 가드와 auth-cookie 환경 문서 보강 (`ee7bde3`)
 
 ## 검증 근거
 
