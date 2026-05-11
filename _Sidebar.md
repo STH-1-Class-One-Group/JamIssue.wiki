@@ -1,5 +1,6 @@
 - [홈](Home)
 - [릴리즈 노트](Release-Notes)
+  - [1.2.10](Release-Notes-1.2.10)
   - [1.2.9](Release-Notes-1.2.9)
   - [1.2.8](Release-Notes-1.2.8)
   - [1.2.7](Release-Notes-1.2.7)
