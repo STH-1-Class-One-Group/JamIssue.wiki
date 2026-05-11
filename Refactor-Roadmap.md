@@ -77,15 +77,25 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 | [#258 Frontend stage prop locality](https://github.com/STH-1-Class-One-Group/JamIssue/issues/258) | 완료 | [#266](https://github.com/STH-1-Class-One-Group/JamIssue/pull/266) | `b7140db222b99cbc15c88e1eaefc0d2f1fc0202e` |
 | [#259 Frontend type import locality](https://github.com/STH-1-Class-One-Group/JamIssue/issues/259) | 완료 | [#267](https://github.com/STH-1-Class-One-Group/JamIssue/pull/267) | `d589761066188632a72f6adbb6b6099b61fd8a35` |
 | [#260 FastAPI contract import locality](https://github.com/STH-1-Class-One-Group/JamIssue/issues/260) | 완료 | [#268](https://github.com/STH-1-Class-One-Group/JamIssue/pull/268) | `3242d0ae6fa88c617f0bbcc681b469926fd06c31` |
-| [#261 1.2.9 docs/release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/261) | 완료 | [#269](https://github.com/STH-1-Class-One-Group/JamIssue/pull/269) | `f765939d78558e6f1fbb9fd575f4412c49842951` |
+| [#261 1.2.9 docs/release traceability](https://github.com/STH-1-Class-One-Group/JamIssue/issues/261) | 완료 | [#269](https://github.com/STH-1-Class-One-Group/JamIssue/pull/269), [#271](https://github.com/STH-1-Class-One-Group/JamIssue/pull/271) | `f765939d78558e6f1fbb9fd575f4412c49842951`, `6385c2172d17bb3e22794dd21619409ebef00acd` |
+
+실제 코드 기준 재검증 보정:
+
+| Issue | 보정 PR | 보정 내용 | Main merge SHA |
+| --- | --- | --- | --- |
+| [#255](https://github.com/STH-1-Class-One-Group/JamIssue/issues/255), [#256](https://github.com/STH-1-Class-One-Group/JamIssue/issues/256), [#257](https://github.com/STH-1-Class-One-Group/JamIssue/issues/257) | [#270](https://github.com/STH-1-Class-One-Group/JamIssue/pull/270) | Worker test owner import, RouteRuntime row/mapper leak, service constructor `any` dependency 보정 | `da277d7f446198912cbfed2dffb5980cffeef2ea` |
+| [#261](https://github.com/STH-1-Class-One-Group/JamIssue/issues/261) | [#271](https://github.com/STH-1-Class-One-Group/JamIssue/pull/271) | 1.2.9 재발행 추적성 문서 보정 | `6385c2172d17bb3e22794dd21619409ebef00acd` |
 
 완료 기준:
 
 - `deploy/api-worker-shell/types.ts`는 Worker primitive 중심으로 축소
 - `src/components`와 `src/hooks`의 root `src/types.ts` import 0개
 - FastAPI active app code의 `.models` facade import 0개
+- `RouteRuntime`이 Supabase row, static base row loader, mapper를 노출하지 않음
+- Worker service constructor dependency contract가 `any`로 회귀하지 않음
+- Worker test가 global Worker type barrel에서 local contract를 import하지 않음
 - source-quality gate가 위 회귀를 차단
-- 1.2.9 릴리즈 노트와 parent/child issue evidence 갱신
+- 1.2.9 릴리즈 노트와 parent/child issue evidence를 final SHA `6385c2172d17bb3e22794dd21619409ebef00acd` 기준으로 갱신
 
 ## 진행 중인 운영 리팩터 후속
 
