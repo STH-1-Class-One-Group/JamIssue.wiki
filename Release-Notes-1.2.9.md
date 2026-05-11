@@ -25,13 +25,14 @@
 
 ## 사용자 관점 변화
 
-- 지도 marker 선택 업데이트와 관련 수치 config 분리로 지도 상호작용 유지보수성이 좋아졌습니다.
-- 리뷰, 커뮤니티, 지도, OAuth 사용 흐름의 외부 동작은 유지했습니다.
+- 새로 학습해야 할 화면, 버튼, 문구, 사용 흐름 변화는 없습니다.
+- 지도, 리뷰, 커뮤니티, OAuth 사용 흐름은 기존과 동일하게 유지했습니다.
 - 사용자-facing copy, API path, response shape, DB schema, Kakao/Naver OAuth 성공 경로는 변경하지 않았습니다.
 - 이번 버전은 기능 추가 릴리즈가 아니라 내부 구조 안정화 릴리즈입니다.
 
 ## 운영/보안/품질 변화
 
+- 지도 marker 선택 업데이트와 관련 수치 config 분리로 지도 상호작용 로직의 유지보수성과 회귀 방지 근거를 개선했습니다.
 - production numeric literal이 새로 들어오면 `check:numeric-literals`에서 검출되도록 품질 게이트를 유지합니다.
 - Worker runtime/service/data contract가 central `types.ts`로 되돌아가지 않도록 source-quality gate를 강화했습니다.
 - `RouteRuntime`이 Supabase row, static base row loader, mapper를 직접 노출하지 못하도록 source-quality gate를 추가했습니다.
