@@ -74,7 +74,7 @@
 | [#260](https://github.com/STH-1-Class-One-Group/JamIssue/issues/260) | [#268](https://github.com/STH-1-Class-One-Group/JamIssue/pull/268) | FastAPI contract import locality | `3242d0ae6fa88c617f0bbcc681b469926fd06c31` |
 | [#261](https://github.com/STH-1-Class-One-Group/JamIssue/issues/261) | [#269](https://github.com/STH-1-Class-One-Group/JamIssue/pull/269) | 1.2.9 docs/release traceability 1차 정리 | `f765939d78558e6f1fbb9fd575f4412c49842951` |
 
-### 실제 코드 기준 재검증 보정
+### 재검증 및 보정
 
 | Issue | PR | 내용 | Main merge SHA |
 | --- | --- | --- | --- |
