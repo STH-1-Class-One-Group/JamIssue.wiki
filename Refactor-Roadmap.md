@@ -154,7 +154,7 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 | [#274 Worker festival service boundary split](https://github.com/STH-1-Class-One-Group/JamIssue/issues/274) | 완료 | [#280](https://github.com/STH-1-Class-One-Group/JamIssue/pull/280) | `cb04022cd5fd091ddf0c61d56726f8eb1f818975` | festival repository/mapper/import/cache/use-case 책임 분리 |
 | [#275 Worker domain mapper row contracts](https://github.com/STH-1-Class-One-Group/JamIssue/issues/275) | 완료 | [#281](https://github.com/STH-1-Class-One-Group/JamIssue/pull/281) | `9852b88aafb2fadac60b9d7152e3acf56462d50f` | review/community/my mapper row contract 명시 |
 | [#276 Worker service handler contract typing](https://github.com/STH-1-Class-One-Group/JamIssue/issues/276) | 완료 | [#282](https://github.com/STH-1-Class-One-Group/JamIssue/pull/282) | `1470968e80c0c63bfa4bbcce5024ee1e7580e314` | admin/stamp/notification/auth/review-interaction handler contract typing |
-| [#277 Worker boundary traceability and release docs](https://github.com/STH-1-Class-One-Group/JamIssue/issues/277) | 진행 중 | [#283](https://github.com/STH-1-Class-One-Group/JamIssue/pull/283) | TBD | Wiki, roadmap, 1.2.10 후보 릴리즈 노트 정리 |
+| [#277 Worker boundary traceability and release docs](https://github.com/STH-1-Class-One-Group/JamIssue/issues/277) | 완료 | [#283](https://github.com/STH-1-Class-One-Group/JamIssue/pull/283) | `a9338dc93e57dc61f008b5655b6604a30c98cde6` | Wiki, roadmap, 1.2.10 후보 릴리즈 노트 정리 |
 
 검증 근거:
 
@@ -167,8 +167,7 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 
 남은 TODO:
 
-- #277 문서 PR merge 후 parent issue #272에 final main SHA, CI 링크, Security 0건 기록
-- 1.2.10 정식 릴리즈 여부는 #277 merge 이후 열린 PR/이슈/Security 상태를 다시 확인한 뒤 결정
+- 1.2.10 정식 릴리즈 여부는 열린 PR/이슈/Security 상태를 다시 확인한 뒤 결정
 
 ## 중단 조건
 
