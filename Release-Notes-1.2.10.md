@@ -15,9 +15,10 @@
 ## 요약
 
 1.2.10 후보는 신규 기능 릴리즈가 아니라 Worker-first backend 잔여 경계 리팩터링 후보입니다. 
-실제 코드 기준으로 확인된 `festivals.ts` 책임 과밀, 
-mapper 계층의 `any` row 계약, 
-admin/stamp/notification/auth/review-interaction handler contract 미정형화를 제거했습니다.
+실제 코드 기준으로 확인된 
+- `festivals.ts` 책임 과밀, 
+- mapper 계층의 `any` row 계약, 
+- admin/stamp/notification/auth/review-interaction handler contract 미정형화를 제거했습니다.
 
 이번 후보의 기준은 평가 문구가 아니라 아래 코드 결합 지점입니다.
 
