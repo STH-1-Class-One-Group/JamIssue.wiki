@@ -18,6 +18,7 @@ JamIssue 리팩터링은 구조, 책임 경계, 이름 안전성, 의존성 흐�
 | `1.2.8` | 정식 릴리즈 | Worker-first SOLID hardening 이전 안정화 | `ee7bde3f76f0d700ff774e2527b2061ce68d0108` |
 | `1.2.9` | 정식 릴리즈 | repo-wide numeric/config hardening, interface-locality hardening | `6385c2172d17bb3e22794dd21619409ebef00acd` |
 | `1.2.10` | 정식 릴리즈 | Worker residual boundary hardening, architecture/interface-locality regression hardening, review allocation 최적화 | `3984be45ca5b292c4e0bef7482f87fdf74159e86` |
+| `1.2.11` | 후보 | Human-readable architecture hardening | `bfb636ae83ca2447030669d81e132a5cda4c1047` 기준 진행 중 |
 
 ## TSK-004 Worker Residual Boundary Hardening
 
@@ -60,6 +61,22 @@ TSK-004까지 정리한 Worker-first backend와 interface-locality 경계가 이
 | --- | --- | --- |
 | [#278](https://github.com/STH-1-Class-One-Group/JamIssue/pull/278) | `c5f4f1e` | review collection 상태 업데이트에서 불필요한 React state update 우회 |
 | [#301](https://github.com/STH-1-Class-One-Group/JamIssue/pull/301) | `3984be45ca5b292c4e0bef7482f87fdf74159e86` | `getKnownMyReviews` 중간 배열 allocation 제거와 precedence 회귀 테스트 |
+
+## TSK-006 Human-Readable Architecture Hardening
+
+Status: in progress
+Release: [1.2.11 후보](Release-Notes-1.2.11)
+Parent Issue: [#303](https://github.com/STH-1-Class-One-Group/JamIssue/issues/303)
+
+`1.2.11` 후보는 interface-locality를 되돌리지 않고 사람이 읽기 쉬운 진입점과 내부 책임 구조를 만드는 작업입니다.
+
+| Issue | PR | Main merge SHA | 완료 근거 |
+| --- | --- | --- | --- |
+| [#304](https://github.com/STH-1-Class-One-Group/JamIssue/issues/304) | [#309](https://github.com/STH-1-Class-One-Group/JamIssue/pull/309) | `4f72cc9fac577ff28a6e9896184ba8507d765e17` | architecture readability 기준선과 gate 작성 |
+| [#305](https://github.com/STH-1-Class-One-Group/JamIssue/issues/305) | [#310](https://github.com/STH-1-Class-One-Group/JamIssue/pull/310) | `a2ca1376f081fd5a900e5b98977c44ad3d1491e6` | Worker domain public entrypoint 정리 |
+| [#306](https://github.com/STH-1-Class-One-Group/JamIssue/issues/306) | [#311](https://github.com/STH-1-Class-One-Group/JamIssue/pull/311) | `1e43c298a381548637e3b27d3b3022dd240f3fab` | `src/hooks` direct root 62 -> 35 |
+| [#307](https://github.com/STH-1-Class-One-Group/JamIssue/issues/307) | [#312](https://github.com/STH-1-Class-One-Group/JamIssue/pull/312) | `bfb636ae83ca2447030669d81e132a5cda4c1047` | large Worker internals facade화 |
+| [#308](https://github.com/STH-1-Class-One-Group/JamIssue/issues/308) | TBD | TBD | Wiki, README, release candidate traceability 정리 |
 
 ## 1.2.10 최종 검증 근거
 
