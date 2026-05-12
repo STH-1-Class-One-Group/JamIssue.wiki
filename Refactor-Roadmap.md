@@ -169,6 +169,39 @@ JamIssue는 운영 가능한 기능 구현 상태를 넘어, 웹/앱이 함께 �
 
 - 1.2.10 정식 릴리즈 여부는 열린 PR/이슈/Security 상태를 다시 확인한 뒤 결정
 
+### #286 Architecture and interface-locality regression hardening
+
+상태: 구현 완료, 문서 정리 진행 중
+
+목표:
+
+- TSK-004 이후 정리한 Worker-first backend와 interface-locality 경계가 이후 작업에서 이전 구조로 회귀하지 않도록 fitness function을 보강합니다.
+- 사용자-facing copy, API path/response shape, DB schema, Kakao/Naver OAuth 성공 경로는 변경하지 않습니다.
+
+| Issue | 상태 | PR | Main merge SHA | 완료 근거 |
+| --- | --- | --- | --- | --- |
+| [#287 Architecture regression audit and gates](https://github.com/STH-1-Class-One-Group/JamIssue/issues/287) | 완료 | [#293](https://github.com/STH-1-Class-One-Group/JamIssue/pull/293) | `7a9a08f71ed35efeccb52d790cd37af8700575da` | source-quality gate 기준선 |
+| [#288 Frontend interface regression gates](https://github.com/STH-1-Class-One-Group/JamIssue/issues/288) | 완료 | [#293](https://github.com/STH-1-Class-One-Group/JamIssue/pull/293) | `7a9a08f71ed35efeccb52d790cd37af8700575da` | `src/types` 역방향 import와 root type barrel 회귀 차단 |
+| [#289 Worker review read persistence boundary](https://github.com/STH-1-Class-One-Group/JamIssue/issues/289) | 완료 | [#295](https://github.com/STH-1-Class-One-Group/JamIssue/pull/295) | `bbbc572f6fd6c6869d5ba2b810d82d452e458aad` | review read persistence repository 경계 |
+| [#290 Worker source readability gate](https://github.com/STH-1-Class-One-Group/JamIssue/issues/290) | 완료 | [#293](https://github.com/STH-1-Class-One-Group/JamIssue/pull/293) | `7a9a08f71ed35efeccb52d790cd37af8700575da` | Worker line/statement-density 회귀 차단 |
+| [#291 Frontend Naver map SDK contract](https://github.com/STH-1-Class-One-Group/JamIssue/issues/291) | 완료 | [#294](https://github.com/STH-1-Class-One-Group/JamIssue/pull/294) | `fc6e8b81f02e1409202c6c03fc5d377fb5503abf` | Naver map SDK `any` local contract 격리 |
+| [#292 Architecture regression traceability docs](https://github.com/STH-1-Class-One-Group/JamIssue/issues/292) | 완료 | [#300](https://github.com/STH-1-Class-One-Group/JamIssue/pull/300) | `35f4152f5d638a9ebcb5db1836eb04e45c2d5088` | Wiki, roadmap, 1.2.11 후보 릴리즈 노트 정리 |
+| [#296 Worker stamp persistence boundary](https://github.com/STH-1-Class-One-Group/JamIssue/issues/296) | 완료 | [#298](https://github.com/STH-1-Class-One-Group/JamIssue/pull/298) | `d8eff3e8d4ed26484f1735fbf4ee9ca3ef83fe4c` | stamp persistence repository 경계 |
+| [#297 Worker notification persistence boundary](https://github.com/STH-1-Class-One-Group/JamIssue/issues/297) | 완료 | [#299](https://github.com/STH-1-Class-One-Group/JamIssue/pull/299) | `29b89092aeb6dd6dce07e4b09302edea8651564f` | notification persistence와 realtime publisher 경계 |
+
+검증 근거:
+
+- main CI: [25714238159](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25714238159)
+- production-smoke: [25714238174](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25714238174)
+- CodeQL: [25714237560](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25714237560)
+- Code Quality CodeQL: [25714237446](https://github.com/STH-1-Class-One-Group/JamIssue/actions/runs/25714237446)
+- Dependabot open alert: 0건
+- Code scanning open alert: 0건
+
+남은 TODO:
+
+- 1.2.11 정식 릴리즈 여부는 열린 PR/이슈/Security 상태를 다시 확인한 뒤 결정
+
 ## 중단 조건
 
 아래 상황이면 리팩터링을 멈추고 범위를 재확인합니다.
