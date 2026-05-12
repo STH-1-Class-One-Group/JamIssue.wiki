@@ -9,8 +9,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
 - 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
 - 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
-- 최신 정식 릴리즈: [1.2.9](Release-Notes-1.2.9)
-- 최신 릴리즈 후보: [1.2.11](Release-Notes-1.2.11)
+- 최신 정식 릴리즈: [1.2.10](Release-Notes-1.2.10)
 
 ## 먼저 볼 문서
 
@@ -59,7 +58,7 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 문서명을 백틱으로만 감싸 접근 불가능하게 만들지 않습니다.
 - `.md` 확장자 대신 GitHub Wiki page slug를 링크합니다.
 - 운영, 제품, 설계 문서는 한국어를 기본으로 작성합니다.
-- agent 주입용 문서만 필요할 때 영어를 허용합니다.
+- agent 주입용 문서만 필요한 경우 영어를 허용합니다.
 - Mermaid 노드에는 따옴표를 사용해 GitHub 렌더링 실패를 줄입니다.
 
 ## 문서 보존 기준
@@ -73,9 +72,9 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 - 운영 절차
 - 체크리스트
 - API, 배포, 보안 제약
-- parent issue와 sub-issue 맥락
+- parent issue와 sub-issue 매핑
 
-줄여야 하는 것:
+줄여도 되는 것:
 
 - 중복 문장
 - 깨진 인코딩
