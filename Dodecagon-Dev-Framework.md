@@ -213,6 +213,8 @@ AI에게 금지할 것:
 - 핵심 기능 실패 시 배포 금지
 - 사소한 UI 오차는 이슈 등록 후 판단
 - API response shape 변경은 호환성 정책에 따라 검토
+- UI/UX 기대 동작은 [UI/UX QA 매트릭스](UI-UX-QA-Matrix)의 `UIUX-###` ID로 추적
+- 자동 테스트가 불완전한 모바일 Safari/WebView 항목은 수동 QA 근거를 남긴 뒤 판단
 
 ## 11. 배포, CI/CD, 운영
 
@@ -641,6 +643,8 @@ AI에게 맡기면 안 되는 것:
 | 보안 테스트 | auth/session/admin | anonymous reject, state mismatch |
 | 수동 QA | 모바일 UI | z-index, overlay, bottom nav |
 | 운영 smoke | 배포 후 확인 | health, provider, bootstrap |
+
+UI/UX 회귀는 [UI/UX QA 매트릭스](UI-UX-QA-Matrix)에 연결합니다.
 
 릴리즈 전 필수:
 

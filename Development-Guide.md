@@ -120,6 +120,20 @@ PowerShell에서 이슈 본문을 작성할 때 Markdown 백틱이 깨질 수 �
 - [ ] 테스트 또는 검증 명령 실행
 - [ ] 관련 이슈 체크리스트에 근거 기록
 
+## UI/UX 기대 동작 추적
+
+UI/UX 관련 버그나 화면 변경은 [UI/UX QA 매트릭스](UI-UX-QA-Matrix)의 `UIUX-###` ID와 연결합니다.
+
+PR 본문에는 아래 항목을 기록합니다.
+
+- 영향받는 `UIUX-###` ID
+- 재현 경로
+- 자동 테스트 파일 또는 명령
+- 수동 QA가 필요한 경우 기기와 브라우저
+- 관련 issue, PR, merge SHA, CI 링크
+
+자동 테스트 또는 수동 QA 근거 없이 UI/UX 이슈를 close하지 않습니다.
+
 ## Config hardening 기준
 
 production code에 의미 있는 raw number를 직접 추가하지 않습니다. 새 수치가 필요하면 먼저 소유 영역을 정합니다.

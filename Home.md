@@ -21,12 +21,14 @@ JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에�
 5. [아키텍처 개요](Architecture-Overview)
 6. [API 호환성 정책](API-Compatibility-Policy)
 7. [리팩터 로드맵](Refactor-Roadmap)
+8. [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
 
 ## 제품 기준 문서
 
 - [도데카곤 개발 프레임워크](Dodecagon-Dev-Framework)
 - [PRD 구현 현황](PRD-Compliance)
 - [화면 명세](Screen-Spec)
+- [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
 - [커뮤니티 경로](Community-Routes)
 
 ## 배포와 운영 문서

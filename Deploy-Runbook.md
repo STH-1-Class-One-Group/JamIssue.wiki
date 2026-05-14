@@ -76,6 +76,7 @@ Naver/Kakao 개발자 콘솔에는 운영 API callback 주소를 등록합니다
 - `GET /api/bootstrap`
 - 로그인 진입과 callback 실패/성공 경로
 - protected smoke 또는 수동 인증 smoke
+- UI/UX 변경이 있으면 [UI/UX QA 매트릭스](UI-UX-QA-Matrix)의 관련 `UIUX-###` ID 확인
 
 Worker 구조 변경 PR에서 추가 확인:
 
@@ -221,4 +222,5 @@ npm run check:numeric-literals
 - [ ] 운영 웹 접속 확인
 - [ ] OAuth provider 진입 확인
 - [ ] protected smoke 확인
+- [ ] UI/UX 변경 시 관련 `UIUX-###` 자동 테스트 또는 수동 QA 근거 확인
 - [ ] 관련 issue/PR에 배포 근거 기록

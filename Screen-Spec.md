@@ -4,6 +4,8 @@
 
 JamIssue는 모바일 우선 화면을 기준으로 합니다.
 
+화면 기대 동작과 QA 추적은 [UI/UX QA 매트릭스](UI-UX-QA-Matrix)의 `UIUX-###` ID를 기준으로 연결합니다.
+
 핵심 원칙:
 
 - 한 화면에서 핵심 행동이 보이게 합니다.
@@ -47,6 +49,7 @@ JamIssue는 모바일 우선 화면을 기준으로 합니다.
 - [PRD 구현 현황](PRD-Compliance)
 - [아키텍처 개요](Architecture-Overview)
 - [커뮤니티 경로](Community-Routes)
+- [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
 
 ## 상세 화면 기준: 전체 레이아웃
 
