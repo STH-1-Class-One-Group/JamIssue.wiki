@@ -1,15 +1,26 @@
 # JamIssue Web Front Wiki
 
-이 위키는 `STH-1-Class-One-Group/JamIssue` 레포의 운영 문서입니다.
+이 위키는 `STH-1-Class-One-Group/JamIssue` Web Front service 레포의 운영 문서입니다.
 
-이 레포의 현재 역할은 **JamIssue 공개 Web Front SPA**입니다. 백엔드 API, Cloudflare Worker, DB schema/migration, 관리자 페이지, provider-side contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
+JamIssue는 MSA 전환을 위해 레포를 서비스 단위로 분리했습니다. 이 레포의 현재 역할은 **JamIssue 공개 Web Front service**입니다. React SPA는 이 서비스의 구현 방식이며, 레포 소유권 기준은 Web Front service입니다.
+
+Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
+
+## MSA 서비스 분리 기준
+
+| 서비스 | 소유 범위 |
+| --- | --- |
+| Web Front service | 공개 React Web Front, Cloudflare Pages, public env, consumer-side API contract |
+| Backend/API service | Cloudflare Worker/API 구현, OAuth/session, provider-side API contract, runtime secret |
+| Admin/Data service | 관리자 기능, DB schema/migration, 데이터 운영, service-role 작업 |
 
 ## 현재 레포 역할
 
-- 공개 Web Front SPA
+- 공개 Web Front service
+- React SPA 구현
 - Cloudflare Pages 배포 대상
 - public client environment 관리
-- JamIssue API contract 소비자
+- JamIssue API consumer-side contract
 - Web Front build, typecheck, smoke, UI 테스트
 
 ## 이 레포에서 하지 않는 일
@@ -19,7 +30,7 @@
 - Supabase service-role 작업
 - DB schema/migration 관리
 - OAuth secret 또는 backend runtime secret 관리
-- 관리자 페이지 운영
+- 관리자 서비스 운영
 
 위 항목은 `ClarusIubar/JamIssue_admin`에서 관리합니다.
 
@@ -32,21 +43,21 @@
 
 ## 먼저 볼 문서
 
-1. [배포 런북](Deploy-Runbook)
-2. [아키텍처 개요](Architecture-Overview)
-3. [API 호환성 정책](API-Compatibility-Policy)
-4. [개발 가이드](Development-Guide)
-5. [트러블슈팅](Troubleshooting)
-6. [릴리즈 노트](Release-Notes)
+1. [MSA 서비스 소유권](MSA-Service-Ownership)
+2. [배포 런북](Deploy-Runbook)
+3. [아키텍처 개요](Architecture-Overview)
+4. [API 호환성 정책](API-Compatibility-Policy)
+5. [개발 가이드](Development-Guide)
+6. [트러블슈팅](Troubleshooting)
+7. [릴리즈 노트](Release-Notes)
 
 ## 릴리즈 상태
 
 - 최신 정식 릴리즈: [1.3.0](Release-Notes-1.3.0)
-- 1.3.0의 핵심 의미: Web Front SPA 전용 레포 전환, backend/provider 제거, GitHub Actions 재검증
+- 1.3.0의 핵심 의미: MSA 전환을 위한 Web Front service 레포 분리, backend/provider 제거, GitHub Actions 재검증
 
 ## 문서 정본 기준
 
-- Web Front 운영, Pages 배포, SPA 라우팅, public env, Web smoke: 이 위키
-- Backend API, Worker, DB, secrets, admin web, contract provider test: `ClarusIubar/JamIssue_admin` 위키와 이슈
-- 이관 작업의 source of truth: GitHub issue, PR, Actions run, Wiki evidence
-
+- Web Front 운영, Pages 배포, React SPA 라우팅, public env, Web smoke: 이 위키
+- Backend API, Worker, DB, secrets, admin service, provider-side contract test: `ClarusIubar/JamIssue_admin` 위키와 이슈
+- 이관 작업 source of truth: GitHub issue, PR, Actions run, Wiki evidence

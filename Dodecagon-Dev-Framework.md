@@ -135,7 +135,7 @@ UX 태도:
 
 ## 6. 아키텍처와 데이터 모델
 
-현재 구조는 모듈형 모놀리식입니다.
+현재 운영 문서 기준은 MSA 전환을 위한 서비스 분리입니다. 이 레포는 Web Front service를 담당하고, Backend/API service와 Admin/Data service는 별도 레포에서 관리합니다.
 
 운영 흐름:
 
@@ -149,10 +149,10 @@ flowchart LR
 
 선택 이유:
 
-- 관계형 데이터와 기능들이 강하게 연결되어 있음
-- 현재 규모에서는 MSA 설계 비용이 비즈니스 가치보다 큼
-- Join과 정합성이 중요한 구조에서는 단일 backend 계약이 안전함
-- 조회 성능 한계가 오면 MSA보다 CQRS를 먼저 검토
+- 사용자-facing Web Front, Backend/API, Admin/Data의 운영 책임을 분리해야 합니다.
+- 이 레포는 public client와 Cloudflare Pages 배포만 소유합니다.
+- API provider contract, DB schema, runtime secret은 Backend/API 및 Admin/Data service에서 소유합니다.
+- 단일 서비스 내부 구현은 필요 이상으로 쪼개지 않고, 서비스 경계는 레포와 운영 책임 기준으로 관리합니다.
 
 ## 7. 기술 스택과 개발 환경
 
@@ -454,14 +454,14 @@ AI에게 금지할 것:
 
 ## 상세 복원: 아키텍처 판단
 
-JamIssue는 현재 MSA보다 모듈형 모놀리식이 적합합니다.
+JamIssue는 1.3.0부터 레포 단위 MSA 전환을 시작했습니다. 다만 각 서비스 내부 구현은 불필요하게 분산하지 않고, 책임 경계가 명확한 모듈 구조를 유지합니다.
 
 이유:
 
-- 장소, 리뷰, 댓글, 스탬프, 알림, 사용자 계정은 관계형으로 연결됩니다.
-- 서비스 규모 대비 MSA 운영 비용이 큽니다.
-- API 호출 분산보다 DB 정합성과 응답 shape 안정성이 우선입니다.
-- 조회 성능 문제가 커질 경우 MSA보다 CQRS/read model 분리를 먼저 검토합니다.
+- Web Front는 사용자 화면, public env, consumer-side contract만 소유해야 합니다.
+- Backend/API와 Admin/Data는 provider-side contract, DB schema, runtime secret을 소유해야 합니다.
+- 서비스 내부에서는 DB 정합성과 응답 shape 안정성을 유지해야 하므로, 내부 구현을 불필요하게 분산하지 않습니다.
+- 조회 성능 문제가 커질 경우 서비스 분리와 별개로 CQRS/read model 분리를 검토합니다.
 
 운영 기준:
 

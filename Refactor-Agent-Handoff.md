@@ -164,8 +164,11 @@ The intended responsibilities are:
 | Mapper / DTO assembler | Convert rows or provider payloads into API response DTOs. |
 | Tests | Prove behavior is unchanged and security gates still hold. |
 
-This is still a modular monolith/BFF, not MSA. Do not introduce service
-boundaries, queues, or distributed architecture unless explicitly requested.
+This handoff section describes the pre-split Worker-first internal refactor
+context. After the 1.3.0 repository split, do not reintroduce Worker/backend
+implementation into the Web Front service repo; service boundaries are owned by
+the MSA repo split, while each service should keep its internal modules readable
+and behavior-compatible.
 
 ## SOLID Outcome
 

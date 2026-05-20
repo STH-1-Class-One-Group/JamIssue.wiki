@@ -2,9 +2,11 @@
 
 ## 요약
 
-1.3.0은 `STH-1-Class-One-Group/JamIssue`를 **Web Front SPA 전용 레포**로 전환한 릴리즈입니다.
+1.3.0은 `STH-1-Class-One-Group/JamIssue`를 **MSA 전환을 위한 Web Front service 레포**로 분리한 릴리즈입니다.
 
-Backend/API, Cloudflare Worker, DB migration, 관리자 페이지, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이동했습니다.
+Backend/API, Cloudflare Worker, DB migration, 관리자 서비스, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이동했습니다.
+
+`SPA`는 Web Front service의 구현 방식입니다. 1.3.0의 핵심은 SPA라는 기술 선택이 아니라 Web Front, Backend/API, Admin/Data 책임을 레포 단위 서비스 경계로 분리한 것입니다.
 
 ## 기준 정보
 
@@ -21,14 +23,14 @@ Backend/API, Cloudflare Worker, DB migration, 관리자 페이지, provider-side
 - backend/container/image workflow 제거
 - Web Front CI를 frontend-only 기준으로 정리
 - production smoke에서 Cloudflare challenge 상황 처리
-- CodeQL 분석 대상을 Web Front 기준으로 재검증
-- Web Front wiki를 SPA 운영 문서 중심으로 전면 개편
+- CodeQL 분석 대상을 Web Front service 기준으로 재검증
+- Web Front wiki를 MSA 서비스 소유권 기준으로 개편
 
 ## 책임 경계
 
 이 릴리즈 이후 이 레포는 다음만 소유합니다.
 
-- React SPA source
+- React Web Front source
 - Cloudflare Pages 배포
 - public client env
 - Web Front smoke/test
@@ -40,7 +42,7 @@ Backend/API, Cloudflare Worker, DB migration, 관리자 페이지, provider-side
 - Cloudflare Worker
 - Supabase schema/migration
 - service-role operation
-- 관리자 페이지
+- 관리자 서비스
 - provider-side API contract
 - backend deploy workflow
 
@@ -65,4 +67,3 @@ Backend/API, Cloudflare Worker, DB migration, 관리자 페이지, provider-side
 - GitHub Actions secrets에는 Web Front public/deploy 값만 유지합니다.
 - backend secret, service-role key, Worker runtime secret은 이 레포에 두지 않습니다.
 - 모바일 앱 실기기 테스트는 이 릴리즈 범위가 아닙니다.
-

@@ -1,8 +1,8 @@
 # 릴리즈 노트
 
-JamIssue Web Front 릴리즈 기록입니다.
+JamIssue Web Front service 릴리즈 기록입니다.
 
-이 레포는 1.3.0부터 공개 Web Front SPA 전용 레포로 관리합니다. Backend/API, Worker, DB, 관리자 페이지 릴리즈 관리는 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
+이 레포는 1.3.0부터 MSA 전환을 위한 Web Front service 레포로 관리합니다. React SPA는 이 서비스의 구현 방식입니다. Backend/API, Worker, DB, 관리자 서비스 릴리즈 관리는 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
 
 ## 버전 목록
 
@@ -23,18 +23,19 @@ JamIssue Web Front 릴리즈 기록입니다.
 
 ## 릴리즈 기준
 
-Web Front 릴리즈는 다음을 만족해야 합니다.
+Web Front service 릴리즈는 다음을 만족해야 합니다.
 
-- Web Front PR merge
-- `ci` 통과
-- `cloudflare-pages` 통과
-- `production-smoke` 통과
+- Web Front PR merge 또는 docs-only `[skip ci]` main 반영
+- 코드 변경 시 `ci` 통과
+- 코드 변경 시 `cloudflare-pages` 통과
+- 코드 변경 시 `production-smoke` 통과
 - CodeQL 통과
 - 필요한 경우 Wiki 릴리즈 노트 갱신
 - GitHub Release 발행
 
 ## 관련 문서
 
+- [MSA 서비스 소유권](MSA-Service-Ownership)
 - [배포 런북](Deploy-Runbook)
 - [아키텍처 개요](Architecture-Overview)
 - [API 호환성 정책](API-Compatibility-Policy)

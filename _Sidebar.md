@@ -1,10 +1,11 @@
 - [Home](Home)
-- Web Front 운영
+- Web Front service 운영
+  - [MSA 서비스 소유권](MSA-Service-Ownership)
   - [배포 런북](Deploy-Runbook)
   - [개발 가이드](Development-Guide)
   - [트러블슈팅](Troubleshooting)
   - [API 호환성 정책](API-Compatibility-Policy)
-- SPA 구조
+- 구조와 화면
   - [아키텍처 개요](Architecture-Overview)
   - [화면 명세](Screen-Spec)
   - [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
