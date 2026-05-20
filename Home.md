@@ -1,85 +1,52 @@
-# JamIssue Wiki
+# JamIssue Web Front Wiki
 
-JamIssue 운영, 개발, 설계, 리팩터링 인수인계 기준을 한곳에서 찾기 위한 위키입니다.
+이 위키는 `STH-1-Class-One-Group/JamIssue` 레포의 운영 문서입니다.
 
-## 서비스 개요
+이 레포의 현재 역할은 **JamIssue 공개 Web Front SPA**입니다. 백엔드 API, Cloudflare Worker, DB schema/migration, 관리자 페이지, provider-side contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
 
-- 서비스명: JamIssue
-- 운영 웹: [https://daejeon.jamissue.com](https://daejeon.jamissue.com)
-- 운영 API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
-- 운영 구조: Cloudflare Pages + Cloudflare Worker + Supabase
-- 운영 기준: Worker-first BFF, FastAPI는 local/fallback 성격
-- 최신 정식 릴리즈: [1.2.10](Release-Notes-1.2.10)
-- 다음 릴리즈 후보: [1.2.11](Release-Notes-1.2.11)
+## 현재 레포 역할
+
+- 공개 Web Front SPA
+- Cloudflare Pages 배포 대상
+- public client environment 관리
+- JamIssue API contract 소비자
+- Web Front build, typecheck, smoke, UI 테스트
+
+## 이 레포에서 하지 않는 일
+
+- Backend API 구현
+- Cloudflare Worker 배포
+- Supabase service-role 작업
+- DB schema/migration 관리
+- OAuth secret 또는 backend runtime secret 관리
+- 관리자 페이지 운영
+
+위 항목은 `ClarusIubar/JamIssue_admin`에서 관리합니다.
+
+## 운영 엔드포인트
+
+- Web Front: [https://daejeon.jamissue.com](https://daejeon.jamissue.com)
+- Backend API: [https://api.daejeon.jamissue.com](https://api.daejeon.jamissue.com)
+- Web Pages project: `daejeon-jamissue-pages`
+- API source of truth: `ClarusIubar/JamIssue_admin`
 
 ## 먼저 볼 문서
 
-1. [릴리즈 노트](Release-Notes)
-2. [개발 가이드](Development-Guide)
-3. [배포 런북](Deploy-Runbook)
-4. [데이터 운영](Data-Operations)
-5. [아키텍처 개요](Architecture-Overview)
-6. [API 호환성 정책](API-Compatibility-Policy)
-7. [리팩터 로드맵](Refactor-Roadmap)
-8. [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
+1. [배포 런북](Deploy-Runbook)
+2. [아키텍처 개요](Architecture-Overview)
+3. [API 호환성 정책](API-Compatibility-Policy)
+4. [개발 가이드](Development-Guide)
+5. [트러블슈팅](Troubleshooting)
+6. [릴리즈 노트](Release-Notes)
 
-## 제품 기준 문서
+## 릴리즈 상태
 
-- [도데카곤 개발 프레임워크](Dodecagon-Dev-Framework)
-- [PRD 구현 현황](PRD-Compliance)
-- [화면 명세](Screen-Spec)
-- [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
-- [커뮤니티 경로](Community-Routes)
+- 최신 정식 릴리즈: [1.3.0](Release-Notes-1.3.0)
+- 1.3.0의 핵심 의미: Web Front SPA 전용 레포 전환, backend/provider 제거, GitHub Actions 재검증
 
-## 배포와 운영 문서
+## 문서 정본 기준
 
-- [릴리즈 노트](Release-Notes)
-- [배포 런북](Deploy-Runbook)
-- [데이터 운영](Data-Operations)
-- [트러블슈팅](Troubleshooting)
+- Web Front 운영, Pages 배포, SPA 라우팅, public env, Web smoke: 이 위키
+- Backend API, Worker, DB, secrets, admin web, contract provider test: `ClarusIubar/JamIssue_admin` 위키와 이슈
+- 이관 작업의 source of truth: GitHub issue, PR, Actions run, Wiki evidence
 
-## 내부 설계 문서
-
-- [아키텍처 개요](Architecture-Overview)
-- [API 호환성 정책](API-Compatibility-Policy)
-- [인증과 계정](Auth-and-Identity)
-- [알림 SSE 구조](Notification-SSE-Architecture)
-- [코드 흐름 다이어그램](Code-Flow-Diagrams)
-- [리팩터 로드맵](Refactor-Roadmap)
-
-## 에이전트 작업 기준
-
-다른 agent나 모델에게 작업을 넘길 때는 아래 문서를 먼저 전달합니다.
-
-- [Agent Plan Template](Agent-Plan-Template)
-- [Refactor Agent Handoff](Refactor-Agent-Handoff)
-- [GitHub Label Convention](GitHub-Label-Convention)
-
-## Wiki-safe 작성 규칙
-
-- 문서 링크는 [개발 가이드](Development-Guide)처럼 클릭 가능한 Wiki 링크를 사용합니다.
-- 문서명을 백틱으로만 감싸 접근 불가능하게 만들지 않습니다.
-- `.md` 확장자 대신 GitHub Wiki page slug를 링크합니다.
-- 운영, 제품, 설계 문서는 한국어를 기본으로 작성합니다.
-- agent 주입용 문서만 필요한 경우 영어를 허용합니다.
-- Mermaid 노드에는 따옴표를 사용해 GitHub 렌더링 실패를 줄입니다.
-
-## 문서 보존 기준
-
-위키 정리 작업은 내용을 줄이는 작업이 아닙니다.
-
-보존해야 하는 것:
-
-- 기존 의사결정
-- 완료 판단 근거
-- 운영 절차
-- 체크리스트
-- API, 배포, 보안 제약
-- parent issue와 sub-issue 매핑
-
-줄여도 되는 것:
-
-- 중복 문장
-- 깨진 인코딩
-- 클릭되지 않는 문서명 나열
-- GitHub Wiki에서 렌더링되지 않는 Mermaid 문법

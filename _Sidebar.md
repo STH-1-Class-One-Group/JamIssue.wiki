@@ -1,6 +1,17 @@
-- [홈](Home)
-- [릴리즈 노트](Release-Notes)
-  - [1.2.11 후보](Release-Notes-1.2.11)
+- [Home](Home)
+- Web Front 운영
+  - [배포 런북](Deploy-Runbook)
+  - [개발 가이드](Development-Guide)
+  - [트러블슈팅](Troubleshooting)
+  - [API 호환성 정책](API-Compatibility-Policy)
+- SPA 구조
+  - [아키텍처 개요](Architecture-Overview)
+  - [화면 명세](Screen-Spec)
+  - [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
+  - [커뮤니티 경로](Community-Routes)
+- 릴리즈
+  - [릴리즈 노트](Release-Notes)
+  - [1.3.0](Release-Notes-1.3.0)
   - [1.2.10](Release-Notes-1.2.10)
   - [1.2.9](Release-Notes-1.2.9)
   - [1.2.8](Release-Notes-1.2.8)
@@ -12,31 +23,7 @@
   - [1.2.2](Release-Notes-1.2.2)
   - [1.2.1](Release-Notes-1.2.1)
   - [1.2.0](Release-Notes-1.2.0)
-  - [1.1.5](Release-Notes-1.1.5)
-  - [1.1.4](Release-Notes-1.1.4)
-  - [1.1.3](Release-Notes-1.1.3)
-  - [1.1.2](Release-Notes-1.1.2)
-  - [1.1.0](Release-Notes-1.1.0)
-  - [1.0.0](Release-Notes-1.0.0)
-- 운영/개발 기준
-  - [개발 가이드](Development-Guide)
-  - [배포 런북](Deploy-Runbook)
-  - [데이터 운영](Data-Operations)
-  - [트러블슈팅](Troubleshooting)
-- 제품/기획 기준
-  - [도데카곤 개발 프레임워크](Dodecagon-Dev-Framework)
-  - [PRD 구현 현황](PRD-Compliance)
-  - [화면 명세](Screen-Spec)
-  - [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
-- 아키텍처/설계
-  - [아키텍처 개요](Architecture-Overview)
-  - [API 호환성 정책](API-Compatibility-Policy)
-  - [인증과 계정](Auth-and-Identity)
-  - [커뮤니티 경로](Community-Routes)
-  - [알림 SSE 구조](Notification-SSE-Architecture)
-  - [코드 흐름 다이어그램](Code-Flow-Diagrams)
-  - [리팩터 로드맵](Refactor-Roadmap)
-- 에이전트 인수인계
+- Agent/관리 기준
   - [Agent Plan Template](Agent-Plan-Template)
   - [Refactor Agent Handoff](Refactor-Agent-Handoff)
   - [GitHub Label Convention](GitHub-Label-Convention)
