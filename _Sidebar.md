@@ -12,6 +12,7 @@
   - [커뮤니티 경로](Community-Routes)
 - 릴리즈
   - [릴리즈 노트](Release-Notes)
+  - [1.3.1](Release-Notes-1.3.1)
   - [1.3.0](Release-Notes-1.3.0)
   - [1.2.10](Release-Notes-1.2.10)
   - [1.2.9](Release-Notes-1.2.9)

@@ -9,6 +9,18 @@ JamIssue는 서비스 계정과 소셜 로그인 provider identity를 분리해�
 - Naver
 - Kakao
 
+## Web Front 계정 연동 contract
+
+Web Front는 provider URL을 로그인과 계정 연동으로 나눠 사용합니다.
+
+- 비로그인 일반 로그인 버튼은 `/api/auth/providers`의 `loginUrl`을 사용합니다.
+- 로그인 상태의 계정 연동 버튼은 `/api/auth/providers`의 `linkUrl`을 사용합니다.
+- 연결 상태는 `auth.user.linkedProviders`를 기준으로 표시합니다.
+- 이미 연결된 provider는 `연결됨` 상태로만 표시하고 연동 버튼으로 노출하지 않습니다.
+- `linkUrl`이 없거나 provider가 disabled이면 연동 버튼을 노출하지 않습니다.
+
+Backend Worker는 로그인된 사용자가 다른 provider의 `/api/auth/{provider}/login`을 호출하는 오사용을 link-mode OAuth state로 방어합니다. 이 guard는 방어막이며, Web Front의 정상 계정 연동 경로는 계속 `linkUrl`입니다.
+
 ## 인증 흐름
 
 ```mermaid

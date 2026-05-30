@@ -53,8 +53,8 @@ Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provid
 
 ## 릴리즈 상태
 
-- 최신 정식 릴리즈: [1.3.0](Release-Notes-1.3.0)
-- 1.3.0의 핵심 의미: MSA 전환을 위한 Web Front service 레포 분리, backend/provider 제거, GitHub Actions 재검증
+- 최신 정식 릴리즈: [1.3.1](Release-Notes-1.3.1)
+- 1.3.1의 핵심 의미: 소셜 로그인과 계정 연동 contract 분리, `linkUrl` 기반 연동 UI, `linkedProviders` 기반 연결 상태 표시
 
 ## 문서 정본 기준
 
