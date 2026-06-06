@@ -6,7 +6,7 @@ JamIssue는 MSA 전환을 위해 레포를 서비스 단위로 분리합니다. 
 
 `STH-1-Class-One-Group/JamIssue`는 **Web Front service 레포**입니다.
 
-`SPA`는 이 서비스의 구현 방식입니다. 레포 분리의 목적은 SPA 자체가 아니라, Web Front, Backend/API, Admin/Data 책임을 분리해 MSA 운영 경계를 명확하게 만드는 것입니다.
+`SPA`는 서비스의 구현 방식입니다. 레포 분리의 목적은 SPA 자체가 아니라 Web Front, Backend/API, Admin/Data 책임을 분리해 운영 경계를 명확하게 만드는 것입니다.
 
 ## 서비스 분리
 
@@ -49,7 +49,7 @@ Endpoint path, request payload, response shape, auth/session semantics가 바뀌
 
 ## 문서 작성 규칙
 
-- 소유권/아키텍처 문맥에서는 `Web Front service`라고 씁니다.
+- 소유권과 아키텍처 문맥에서는 `Web Front service`라고 씁니다.
 - 구현 방식 설명이 필요할 때만 `React SPA`라고 씁니다.
 - SPA만 담당하는 레포라는 표현은 사용하지 않습니다.
 - backend/API/Worker/DB/admin의 정본 문서는 `ClarusIubar/JamIssue_admin`으로 연결합니다.

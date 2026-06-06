@@ -2,7 +2,7 @@
 
 ## 결론
 
-`STH-1-Class-One-Group/JamIssue`는 MSA 전환을 위해 분리된 JamIssue Web Front service 레포입니다.
+`STH-1-Class-One-Group/JamIssue`는 MSA 전환을 위해 분리한 JamIssue Web Front service 레포입니다.
 
 이 레포는 사용자가 보는 React Web Front를 빌드하고 Cloudflare Pages에 배포합니다. API 구현, Worker, DB, 관리자 기능은 `ClarusIubar/JamIssue_admin`이 소유합니다.
 

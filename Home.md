@@ -4,7 +4,7 @@
 
 JamIssue는 MSA 전환을 위해 레포를 서비스 단위로 분리했습니다. 이 레포의 현재 역할은 **JamIssue 공개 Web Front service**입니다. React SPA는 이 서비스의 구현 방식이며, 레포 소유권 기준은 Web Front service입니다.
 
-Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
+Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`에서 관리합니다.
 
 ## MSA 서비스 분리 기준
 
