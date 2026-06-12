@@ -13,14 +13,15 @@ merged into `main`.
 | Item | Value |
 | --- | --- |
 | Version | `1.3.2` |
-| Status | Documentation release note for merged feature branch work |
+| Status | GitHub Release |
 | Release note date | 2026-06-12 |
-| Tag | Not created |
+| Tag | `release-v1.3.2` |
 | Base branch | `typescript-coverage-95` |
 | Implementation commit | `cb7e858112d3eadb0556065401167270d1532709` |
 | Merge commit | `514a6689f0d217548c3cf6af473af12ba11aae54` |
 | Pull request | [#391](https://github.com/STH-1-Class-One-Group/JamIssue/pull/391) |
 | Tracking issue | [#390](https://github.com/STH-1-Class-One-Group/JamIssue/issues/390) |
+| GitHub Release | [JamIssue 1.3.2](https://github.com/STH-1-Class-One-Group/JamIssue/releases/tag/release-v1.3.2) |
 
 ## Included Web Repo Changes
 

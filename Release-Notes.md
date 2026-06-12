@@ -8,7 +8,7 @@ JamIssue Web Front service 릴리즈 기록입니다.
 
 | 버전 | 상태 | 릴리즈 날짜 | 태그 | 기준 commit | 상세 문서 |
 | --- | --- | --- | --- | --- | --- |
-| 1.3.2 | 문서 릴리즈 | 2026-06-12 | 미생성 | `514a6689f0d217548c3cf6af473af12ba11aae54` | [1.3.2](Release-Notes-1.3.2) |
+| 1.3.2 | GitHub Release | 2026-06-12 | `release-v1.3.2` | `e6fd3517e5ea1a8f98ba2793037b092d0efc086b` | [1.3.2](Release-Notes-1.3.2) |
 | 1.3.1 | 정식 릴리즈 | 2026-05-30 | `release-v1.3.1` | `be513bc475ba9e7470a8b945e8e9032e18c36cbe` | [1.3.1](Release-Notes-1.3.1) |
 | 1.3.0 | 정식 릴리즈 | 2026-05-20 | `release-v1.3.0` | `466b1221085f944efbc626fcadae905641072ef4` | [1.3.0](Release-Notes-1.3.0) |
 | 1.2.10 | 정식 릴리즈 | 2026-05-12 | `release-v1.2.10` | `3984be45ca5b292c4e0bef7482f87fdf74159e86` | [1.2.10](Release-Notes-1.2.10) |
