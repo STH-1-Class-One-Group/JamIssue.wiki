@@ -9,6 +9,7 @@
   - [아키텍처 개요](Architecture-Overview)
   - [화면 명세](Screen-Spec)
   - [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
+  - [앱 전환 UI/UX 추적성](UI-UX-Redesign-Traceability)
   - [커뮤니티 경로](Community-Routes)
 - 릴리즈
   - [릴리즈 노트](Release-Notes)

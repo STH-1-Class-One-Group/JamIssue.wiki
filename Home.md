@@ -1,12 +1,12 @@
 # JamIssue Web Front Wiki
 
-이 위키는 `STH-1-Class-One-Group/JamIssue` Web Front service 레포의 운영 문서입니다.
+이 위키는 `STH-1-Class-One-Group/JamIssue` Web Front service 레포의 운영, 개발, 설계, QA 추적성 문서입니다.
 
-JamIssue는 MSA 전환을 위해 레포를 서비스 단위로 분리했습니다. 이 레포의 현재 역할은 **JamIssue 공개 Web Front service**입니다. React SPA는 이 서비스의 구현 방식이며, 레포 소유권 기준은 Web Front service입니다.
+JamIssue는 MSA 전환을 위해 레포를 서비스 단위로 분리했습니다. 이 레포의 현재 역할은 **JamIssue 공개 Web Front service**입니다. React SPA는 구현 방식이며, 레포 소유권 기준은 Web Front service입니다.
 
 Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provider-side API contract의 정본은 `ClarusIubar/JamIssue_admin`에서 관리합니다.
 
-## MSA 서비스 분리 기준
+## 서비스 분리 기준
 
 | 서비스 | 소유 범위 |
 | --- | --- |
@@ -22,6 +22,7 @@ Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provid
 - public client environment 관리
 - JamIssue API consumer-side contract
 - Web Front build, typecheck, smoke, UI 테스트
+- UI/UX 기대 동작과 QA 추적성 관리
 
 ## 이 레포에서 하지 않는 일
 
@@ -48,16 +49,26 @@ Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provid
 3. [아키텍처 개요](Architecture-Overview)
 4. [API 호환성 정책](API-Compatibility-Policy)
 5. [개발 가이드](Development-Guide)
-6. [트러블슈팅](Troubleshooting)
-7. [릴리즈 노트](Release-Notes)
+6. [화면 설계 기준](Screen-Spec)
+7. [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
+8. [앱 전환 UI/UX 추적성](UI-UX-Redesign-Traceability)
+9. [릴리즈 노트](Release-Notes)
+
+## UI/UX 개편 상태
+
+- 기준 parent issue: #380
+- 현재 완료된 구현 PR: #396, #397, #398, #399, #400, #401
+- 핵심 기준: `Status Safe Area -> App Header -> Sub Navigation -> Content -> Bottom Tab Bar`
+- 하단 탭: `지도 / 행사 / 피드 / 코스 / 마이`
+- QA 추적: [UI/UX QA 매트릭스](UI-UX-QA-Matrix)
 
 ## 릴리즈 상태
 
 - 최신 릴리즈 노트: [1.3.2](Release-Notes-1.3.2)
-- 1.3.2의 핵심 의미: KTO 관광장소 contract를 Worker public API로 소비하고 행사 탭 내부 관광장소 축을 추가했습니다. PR #391은 `typescript-coverage-95`에 병합됐으며 `main` 병합으로 표기하지 않습니다.
+- 앱 전환 UI/UX 개편은 1.3.x 후속 후보 문서화 대상으로 추적합니다.
 
 ## 문서 정본 기준
 
-- Web Front 운영, Pages 배포, React SPA 라우팅, public env, Web smoke: 이 위키
-- Backend API, Worker, DB, secrets, admin service, provider-side contract test: `ClarusIubar/JamIssue_admin` 위키와 이슈
-- 이관 작업 source of truth: GitHub issue, PR, Actions run, Wiki evidence
+- Web Front 운영, Pages 배포, React SPA flow, public env, Web smoke: 이 위키
+- Backend API, Worker, DB, secrets, admin service, provider-side contract test: `ClarusIubar/JamIssue_admin`
+- 현재 작업 source of truth: GitHub issue, PR, Actions run, Wiki evidence
