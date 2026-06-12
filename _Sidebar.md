@@ -12,6 +12,7 @@
   - [커뮤니티 경로](Community-Routes)
 - 릴리즈
   - [릴리즈 노트](Release-Notes)
+  - [1.3.2](Release-Notes-1.3.2)
   - [1.3.1](Release-Notes-1.3.1)
   - [1.3.0](Release-Notes-1.3.0)
   - [1.2.10](Release-Notes-1.2.10)
@@ -29,3 +30,4 @@
   - [Agent Plan Template](Agent-Plan-Template)
   - [Refactor Agent Handoff](Refactor-Agent-Handoff)
   - [GitHub Label Convention](GitHub-Label-Convention)
+  - [KTO Tourism Contract Consumption](KTO-Tourism-Contract-Consumption)

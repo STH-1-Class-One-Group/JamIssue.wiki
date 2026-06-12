@@ -53,8 +53,8 @@ Backend API, Cloudflare Worker, DB schema/migration, 관리자 서비스, provid
 
 ## 릴리즈 상태
 
-- 최신 정식 릴리즈: [1.3.1](Release-Notes-1.3.1)
-- 1.3.1의 핵심 의미: 소셜 로그인과 계정 연동 contract 분리, `linkUrl` 기반 연동 UI, `linkedProviders` 기반 연결 상태 표시
+- 최신 릴리즈 노트: [1.3.2](Release-Notes-1.3.2)
+- 1.3.2의 핵심 의미: KTO 관광장소 contract를 Worker public API로 소비하고 행사 탭 내부 관광장소 축을 추가했습니다. PR #391은 `typescript-coverage-95`에 병합됐으며 `main` 병합으로 표기하지 않습니다.
 
 ## 문서 정본 기준
 
