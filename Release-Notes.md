@@ -1,13 +1,14 @@
-# 릴리즈 노트
+# Release Notes
 
 JamIssue Web Front service 릴리즈 기록입니다.
 
-이 레포는 1.3.0부터 MSA 전환을 위한 Web Front service 레포로 관리합니다. React SPA는 이 서비스의 구현 방식입니다. Backend/API, Worker, DB, 관리자 서비스 릴리즈 관리는 `ClarusIubar/JamIssue_admin`으로 이관되었습니다.
+1.3.0부터 이 레포는 MSA 전환 과정의 Web Front service 레포로 관리합니다. Web Front는 화면, UX, consumer contract, E2E/QA를 소유합니다. Backend/API, Worker, DB, 관리자 서비스의 provider contract와 운영 API는 별도 소유권에서 관리합니다.
 
 ## 버전 목록
 
 | 버전 | 상태 | 릴리즈 날짜 | 태그 | 기준 commit | 상세 문서 |
 | --- | --- | --- | --- | --- | --- |
+| 1.3.3 | 후보 | 미발행 | 미발행 | TBD | [1.3.3](Release-Notes-1.3.3) |
 | 1.3.2 | 정식 릴리즈 | 2026-06-12 | `release-v1.3.2` | `e6fd3517e5ea1a8f98ba2793037b092d0efc086b` | [1.3.2](Release-Notes-1.3.2) |
 | 1.3.1 | 정식 릴리즈 | 2026-05-30 | `release-v1.3.1` | `be513bc475ba9e7470a8b945e8e9032e18c36cbe` | [1.3.1](Release-Notes-1.3.1) |
 | 1.3.0 | 정식 릴리즈 | 2026-05-20 | `release-v1.3.0` | `466b1221085f944efbc626fcadae905641072ef4` | [1.3.0](Release-Notes-1.3.0) |
@@ -28,16 +29,15 @@ JamIssue Web Front service 릴리즈 기록입니다.
 Web Front service 릴리즈는 다음을 만족해야 합니다.
 
 - Web Front PR merge 또는 docs-only `[skip ci]` main 반영
-- 코드 변경 시 `ci` 통과
-- 코드 변경 시 `cloudflare-pages` 통과
-- 코드 변경 시 `production-smoke` 통과
-- CodeQL 통과
-- 필요한 경우 Wiki 릴리즈 노트 갱신
+- 코드 변경 시 CI 통과
+- 코드 변경 시 production-smoke 통과
+- 코드 변경 시 CodeQL 통과
+- 필요한 경우 Wiki Release Notes 갱신
 - GitHub Release 발행
 
 ## 관련 문서
 
-- [MSA 서비스 소유권](MSA-Service-Ownership)
-- [배포 런북](Deploy-Runbook)
-- [아키텍처 개요](Architecture-Overview)
-- [API 호환성 정책](API-Compatibility-Policy)
+- [MSA Service Ownership](MSA-Service-Ownership)
+- [Deploy Runbook](Deploy-Runbook)
+- [Architecture Overview](Architecture-Overview)
+- [API Compatibility Policy](API-Compatibility-Policy)
