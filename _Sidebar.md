@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Release Notes](Release-Notes)
+  - [1.3.5 후보](Release-Notes-1.3.5)
   - [1.3.3 후보](Release-Notes-1.3.3)
   - [1.3.2](Release-Notes-1.3.2)
   - [1.3.1](Release-Notes-1.3.1)
@@ -9,6 +10,20 @@
   - [1.2.10](Release-Notes-1.2.10)
   - [1.2.9](Release-Notes-1.2.9)
   - [1.2.8](Release-Notes-1.2.8)
+  - [1.2.7](Release-Notes-1.2.7)
+  - [1.2.6](Release-Notes-1.2.6)
+  - [1.2.5](Release-Notes-1.2.5)
+  - [1.2.4](Release-Notes-1.2.4)
+  - [1.2.3](Release-Notes-1.2.3)
+  - [1.2.2](Release-Notes-1.2.2)
+  - [1.2.1](Release-Notes-1.2.1)
+  - [1.2.0](Release-Notes-1.2.0)
+  - [1.1.5](Release-Notes-1.1.5)
+  - [1.1.4](Release-Notes-1.1.4)
+  - [1.1.3](Release-Notes-1.1.3)
+  - [1.1.2](Release-Notes-1.1.2)
+  - [1.1.0](Release-Notes-1.1.0)
+  - [1.0.0](Release-Notes-1.0.0)
 
 ## Product / UX
 

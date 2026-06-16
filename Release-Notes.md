@@ -2,12 +2,13 @@
 
 JamIssue Web Front service 릴리즈 기록입니다.
 
-1.3.0부터 이 레포는 MSA 전환 과정의 Web Front service 레포로 관리합니다. Web Front는 화면, UX, consumer contract, E2E/QA를 소유합니다. Backend/API, Worker, DB, 관리자 서비스의 provider contract와 운영 API는 별도 소유권에서 관리합니다.
+1.3.0부터는 MSA 전환 과정의 Web Front service 릴리즈로 관리합니다. Web Front는 화면, UX, consumer contract, E2E/QA를 소유합니다. Backend/API, Worker, DB, 관리자 서비스의 provider contract와 운영 API는 별도 소유권에서 관리합니다.
 
 ## 버전 목록
 
 | 버전 | 상태 | 릴리즈 날짜 | 태그 | 기준 commit | 상세 문서 |
 | --- | --- | --- | --- | --- | --- |
+| 1.3.5 | 후보 | 미발행 | 미발행 | TBD | [1.3.5](Release-Notes-1.3.5) |
 | 1.3.3 | 후보 | 미발행 | 미발행 | TBD | [1.3.3](Release-Notes-1.3.3) |
 | 1.3.2 | 정식 릴리즈 | 2026-06-12 | `release-v1.3.2` | `e6fd3517e5ea1a8f98ba2793037b092d0efc086b` | [1.3.2](Release-Notes-1.3.2) |
 | 1.3.1 | 정식 릴리즈 | 2026-05-30 | `release-v1.3.1` | `be513bc475ba9e7470a8b945e8e9032e18c36cbe` | [1.3.1](Release-Notes-1.3.1) |
@@ -23,6 +24,12 @@ JamIssue Web Front service 릴리즈 기록입니다.
 | 1.2.2 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.2` | `3c91ed488b17ccea689dd2a699a55c966ff6585b` | [1.2.2](Release-Notes-1.2.2) |
 | 1.2.1 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.1` | `b969a14c5878e1984c6cdcea58175b808301aae7` | [1.2.1](Release-Notes-1.2.1) |
 | 1.2.0 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.0` | `085f6d7ae0df0ce1fb4740851699cb33cbf672d0` | [1.2.0](Release-Notes-1.2.0) |
+| 1.1.5 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.5](Release-Notes-1.1.5) |
+| 1.1.4 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.4](Release-Notes-1.1.4) |
+| 1.1.3 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.3](Release-Notes-1.1.3) |
+| 1.1.2 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.2](Release-Notes-1.1.2) |
+| 1.1.0 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.0](Release-Notes-1.1.0) |
+| 1.0.0 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.0.0](Release-Notes-1.0.0) |
 
 ## 릴리즈 기준
 
