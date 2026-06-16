@@ -29,6 +29,10 @@ JamIssue Web Front의 사용자 기대 동작을 `UIUX-###` ID로 추적합니�
 | `UIUX-026` | 하단 탭 표현 | 하단 탭은 icon wrapper, label, active pill 구조를 렌더링합니다. | `test/unit/bottom-nav.test.tsx`, `test/e2e/app-shell.spec.ts` | 선택 |
 | `UIUX-027` | PWA 홈 아이콘 | manifest, favicon, apple-touch-icon은 JamIssue 브랜드 로고 기반 PNG 자산을 가리킵니다. | `test/unit/pwa-icon-assets.test.ts` | 필요 |
 | `UIUX-028` | Drawer/nav CSS 정책 | drawer/nav CSS는 stale bottom nav hidden 정책을 재도입하지 않습니다. | `test/unit/layout-token-source-quality.test.ts` | 선택 |
+| `UIUX-029` | AppCapsule shell | `AppCapsule`은 back/menu/center/right slot 조합을 유지하고 `canNavigateBack`, `onNavigateBack`, `GlobalSettingsMenu` 계약만 사용합니다. | `test/unit/app-capsule.test.tsx` | 선택 |
+| `UIUX-030` | SideDrawer shell | `SideDrawer`는 shell/overlay/close 동작만 제공하고 새 메뉴 IA나 placeholder copy를 노출하지 않습니다. | `test/unit/app-capsule.test.tsx`, `test/e2e/app-shell.spec.ts` | 필요 |
+| `UIUX-031` | SpeedDialFAB | `SpeedDialFAB`는 action array 계약으로 동작하고 지도 quick action을 주입해도 하단 탭/드로워/알림 패널을 가리지 않습니다. | `test/unit/app-capsule.test.tsx`, `test/e2e/app-shell.spec.ts` | 필요 |
+| `UIUX-032` | Overlay z-index | notification panel, capsule, FAB, bottom nav, bottom sheet의 겹침 회귀가 semantic z-index token과 E2E hit target 검증으로 차단됩니다. | `test/unit/layout-token-source-quality.test.ts`, `test/e2e/app-shell.spec.ts` | 필요 |
 
 ## TSK-015 구현 근거
 
@@ -44,5 +48,17 @@ JamIssue Web Front의 사용자 기대 동작을 `UIUX-###` ID로 추적합니�
 ## 관련 문서
 
 - [6차 UI/UX 릴리즈 후보](Release-Notes-1.3.5)
+- [7차 UI/UX 릴리즈 후보](Release-Notes-1.3.6)
 - [UI/UX Redesign Traceability](UI-UX-Redesign-Traceability)
 - [Development Guide](Development-Guide)
+
+## TSK-016 구현 근거
+
+| Child issue | PR | Merge SHA | 고정한 기대 동작 |
+| --- | --- | --- | --- |
+| [#509](https://github.com/STH-1-Class-One-Group/JamIssue/issues/509) | [#516](https://github.com/STH-1-Class-One-Group/JamIssue/pull/516) | `9daac606e2e80fb9188085023f1d8dd161445be7` | `UIUX-029`, `UIUX-030`, `UIUX-031`, `UIUX-032` baseline |
+| [#510](https://github.com/STH-1-Class-One-Group/JamIssue/issues/510) | [#519](https://github.com/STH-1-Class-One-Group/JamIssue/pull/519) | `eabc8773ea1ec3d865a8d28cef03183ba7a3a737` | `UIUX-029` |
+| [#511](https://github.com/STH-1-Class-One-Group/JamIssue/issues/511) | [#521](https://github.com/STH-1-Class-One-Group/JamIssue/pull/521) | `7267dbb3ce95937aef0820a8541bd73f6302f859` | `UIUX-023`, `UIUX-029` |
+| [#512](https://github.com/STH-1-Class-One-Group/JamIssue/issues/512) | [#523](https://github.com/STH-1-Class-One-Group/JamIssue/pull/523) | `14c50d151aab481da00d8c4d98fae7a866ab86fe` | `UIUX-030` |
+| [#513](https://github.com/STH-1-Class-One-Group/JamIssue/issues/513) | [#526](https://github.com/STH-1-Class-One-Group/JamIssue/pull/526) | `434aefb99430b121dd0b7b97998c2334810ca027` | `UIUX-031` |
+| [#514](https://github.com/STH-1-Class-One-Group/JamIssue/issues/514) | [#529](https://github.com/STH-1-Class-One-Group/JamIssue/pull/529) | `3d8be5e011eeb115d917034db17882e737accd3a` | `UIUX-023`, `UIUX-031`, `UIUX-032` |
