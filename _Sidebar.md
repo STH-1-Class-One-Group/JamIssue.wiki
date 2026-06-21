@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Release Notes](Release-Notes)
+  - [1.3.7 후보](Release-Notes-1.3.7)
   - [1.3.6 후보](Release-Notes-1.3.6)
   - [1.3.5 후보](Release-Notes-1.3.5)
   - [1.3.3 후보](Release-Notes-1.3.3)
@@ -32,6 +33,7 @@
 - [Screen Spec](Screen-Spec)
 - [PRD Compliance](PRD-Compliance)
 - [UI/UX QA Matrix](UI-UX-QA-Matrix)
+- [계절 테마 QA](Season-Theme-QA-and-Operations)
 - [UI/UX Redesign Traceability](UI-UX-Redesign-Traceability)
 
 ## Architecture / Contracts

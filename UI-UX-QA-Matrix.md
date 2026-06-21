@@ -33,6 +33,11 @@ JamIssue Web Front의 사용자 기대 동작을 `UIUX-###` ID로 추적합니�
 | `UIUX-030` | SideDrawer shell | `SideDrawer`는 shell/overlay/close 동작만 제공하고 새 메뉴 IA나 placeholder copy를 노출하지 않습니다. | `test/unit/app-capsule.test.tsx`, `test/e2e/app-shell.spec.ts` | 필요 |
 | `UIUX-031` | SpeedDialFAB | `SpeedDialFAB`는 action array 계약으로 동작하고 지도 quick action을 주입해도 하단 탭/드로워/알림 패널을 가리지 않습니다. | `test/unit/app-capsule.test.tsx`, `test/e2e/app-shell.spec.ts` | 필요 |
 | `UIUX-032` | Overlay z-index | notification panel, capsule, FAB, bottom nav, bottom sheet의 겹침 회귀가 semantic z-index token과 E2E hit target 검증으로 차단됩니다. | `test/unit/layout-token-source-quality.test.ts`, `test/e2e/app-shell.spec.ts` | 필요 |
+| `UIUX-033` | 계절 테마 runtime | 현재 월 기준 계절 theme가 root `data-season-theme`에 적용됩니다. | `test/unit/season-theme-runtime.test.ts` | 선택 |
+| `UIUX-034` | 계절 테마 visual token | 4계절 forced mode에서 app chrome, bottom nav, primary control, progress, sheet/feed surface의 computed style이 달라집니다. | `test/e2e/season-theme.spec.ts` | 선택 |
+| `UIUX-035` | 계절 테마 구조 보존 | 계절 변경은 `지도 / 행사 / 피드 / 코스 / 마이` 탭 구조와 route behavior를 바꾸지 않습니다. | `test/e2e/season-theme.spec.ts` | 선택 |
+| `UIUX-036` | 계절 switcher 미노출 | production 사용자 경로에는 계절 switcher가 노출되지 않습니다. | `test/e2e/season-theme.spec.ts` | 선택 |
+| `UIUX-037` | 계절 색상 하드코딩 회귀 | component/app chrome CSS raw seasonal color literal이 증가하지 않습니다. | `test/unit/season-theme-source-quality.test.ts` | 선택 |
 
 ## TSK-015 구현 근거
 
@@ -49,6 +54,8 @@ JamIssue Web Front의 사용자 기대 동작을 `UIUX-###` ID로 추적합니�
 
 - [6차 UI/UX 릴리즈 후보](Release-Notes-1.3.5)
 - [7차 UI/UX 릴리즈 후보](Release-Notes-1.3.6)
+- [계절 테마 릴리즈 후보](Release-Notes-1.3.7)
+- [계절 테마 QA와 운영 기준](Season-Theme-QA-and-Operations)
 - [UI/UX Redesign Traceability](UI-UX-Redesign-Traceability)
 - [Development Guide](Development-Guide)
 
