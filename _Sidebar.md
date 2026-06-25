@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Release Notes](Release-Notes)
+  - [1.4.0-rc.1](Release-Notes-1.4.0-rc.1)
   - [1.3.7 후보](Release-Notes-1.3.7)
   - [1.3.6 후보](Release-Notes-1.3.6)
   - [1.3.5 후보](Release-Notes-1.3.5)
@@ -20,20 +21,13 @@
   - [1.2.2](Release-Notes-1.2.2)
   - [1.2.1](Release-Notes-1.2.1)
   - [1.2.0](Release-Notes-1.2.0)
-  - [1.1.5](Release-Notes-1.1.5)
-  - [1.1.4](Release-Notes-1.1.4)
-  - [1.1.3](Release-Notes-1.1.3)
-  - [1.1.2](Release-Notes-1.1.2)
-  - [1.1.0](Release-Notes-1.1.0)
-  - [1.0.0](Release-Notes-1.0.0)
 
 ## Product / UX
 
-- [2차 구현 명세](2차-구현-명세-‐-서브내비-헤더-통합-및-KTO-지도-통합)
 - [Screen Spec](Screen-Spec)
 - [PRD Compliance](PRD-Compliance)
 - [UI/UX QA Matrix](UI-UX-QA-Matrix)
-- [계절 테마 QA](Season-Theme-QA-and-Operations)
+- [Season Theme QA](Season-Theme-QA-and-Operations)
 - [UI/UX Redesign Traceability](UI-UX-Redesign-Traceability)
 
 ## Architecture / Contracts

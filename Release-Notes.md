@@ -1,13 +1,14 @@
 # Release Notes
 
-JamIssue Web Front service 릴리즈 기록입니다.
+JamIssue Web Front 릴리즈 기록입니다.
 
-1.3.0부터는 MSA 전환 과정의 Web Front service 릴리즈로 관리합니다. Web Front는 화면, UX, consumer contract, E2E/QA를 소유합니다. Backend/API, Worker, DB, 관리자 서비스의 provider contract와 운영 API는 별도 소유권에서 관리합니다.
+1.3.0부터 Web Front 서비스 릴리즈는 화면, UX, consumer contract, E2E/QA 기준으로 관리합니다. Backend/Admin provider contract, DB, import/sync, 운영 API는 별도 소유권에서 관리합니다.
 
 ## 버전 목록
 
 | 버전 | 상태 | 릴리즈 날짜 | 태그 | 기준 commit | 상세 문서 |
 | --- | --- | --- | --- | --- | --- |
+| 1.4.0-rc.1 | Prerelease / RC | 2026-06-25 | `release-v1.4.0-rc.1` | `e643d42eaedd3c9cee471a95f6a05d1aea9d6175` | [1.4.0-rc.1](Release-Notes-1.4.0-rc.1) |
 | 1.3.7 | 후보 | 미발행 | 미발행 | TBD | [1.3.7](Release-Notes-1.3.7) |
 | 1.3.6 | 후보 | 미발행 | 미발행 | TBD | [1.3.6](Release-Notes-1.3.6) |
 | 1.3.5 | 후보 | 미발행 | 미발행 | TBD | [1.3.5](Release-Notes-1.3.5) |
@@ -26,18 +27,12 @@ JamIssue Web Front service 릴리즈 기록입니다.
 | 1.2.2 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.2` | `3c91ed488b17ccea689dd2a699a55c966ff6585b` | [1.2.2](Release-Notes-1.2.2) |
 | 1.2.1 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.1` | `b969a14c5878e1984c6cdcea58175b808301aae7` | [1.2.1](Release-Notes-1.2.1) |
 | 1.2.0 | 정식 릴리즈 | 2026-04-15 | `release-v1.2.0` | `085f6d7ae0df0ce1fb4740851699cb33cbf672d0` | [1.2.0](Release-Notes-1.2.0) |
-| 1.1.5 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.5](Release-Notes-1.1.5) |
-| 1.1.4 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.4](Release-Notes-1.1.4) |
-| 1.1.3 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.3](Release-Notes-1.1.3) |
-| 1.1.2 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.2](Release-Notes-1.1.2) |
-| 1.1.0 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.1.0](Release-Notes-1.1.0) |
-| 1.0.0 | 정식 릴리즈 | 당시 기록 없음 | 확인 필요 | 확인 필요 | [1.0.0](Release-Notes-1.0.0) |
 
 ## 릴리즈 기준
 
-Web Front service 릴리즈는 다음을 만족해야 합니다.
+Web Front 릴리즈는 다음을 만족해야 합니다.
 
-- Web Front PR merge 또는 docs-only `[skip ci]` main 반영
+- Web Front PR merge 또는 docs-only main 반영
 - 코드 변경 시 CI 통과
 - 코드 변경 시 production-smoke 통과
 - 코드 변경 시 CodeQL 통과
